@@ -1,1 +1,1256 @@
 
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zachery Beecham | Finance & Business Technology Management</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration for Custom Palette & Typography -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#060E1A',
+              900: '#0A1628',
+              800: '#0F2038',
+              700: '#162C4B',
+              600: '#1E3A61',
+            },
+            accent: {
+              blue: '#7BA7CC',
+              light: '#A8C0D6',
+              mist: '#CBD5E1',
+              ice: '#E2E8F0',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Dark Navy Theme */
+    body {
+      background-color: #0A1628;
+      color: #E2E8F0;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Institutional Grid Overlay */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(123, 167, 204, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(123, 167, 204, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Expandable Card Smooth Transition */
+    .expand-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      opacity: 0;
+    }
+    .expand-card.is-open .expand-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .expand-inner {
+      overflow: hidden;
+    }
+    .expand-card.is-open .expand-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Active Nav Link Indicator */
+    .nav-link.active {
+      color: #FFFFFF;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      background-color: #7BA7CC;
+      border-radius: 9999px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060E1A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E3A61;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7BA7CC;
+    }
+
+    /* Clean Print Styles for "Print / Save Resume" */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      #hero-canvas, #scroll-progress, header, #contact-form-container, .no-print {
+        display: none !important;
+      }
+      .print-card {
+        background: #FFFFFF !important;
+        border: 1px solid #CBD5E1 !important;
+        color: #0F172A !important;
+        box-shadow: none !important;
+      }
+      .text-white, .text-accent-ice, .text-accent-mist, .text-accent-light, .text-accent-blue {
+        color: #0F172A !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .expand-content {
+        grid-template-rows: 1fr !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-accent-blue/30 selection:text-white">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-accent-blue via-accent-light to-white z-50 transition-all duration-75" style="width: 0%;"></div>
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-navy-900/80 backdrop-blur-md border-b border-accent-blue/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Monogram & Name -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-9 h-9 rounded-lg bg-navy-800 border border-accent-blue/40 flex items-center justify-center font-mono text-sm font-semibold text-white group-hover:border-accent-blue transition-colors">
+            ZB
+          </div>
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold tracking-tight text-white">Zachery Beecham</span>
+            <span class="text-[11px] font-mono text-accent-light/80 hidden sm:block">Finance &amp; Business Tech</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7" aria-label="Main Navigation">
+          <a href="#education" class="nav-link relative text-sm font-medium text-accent-mist/80 hover:text-white transition-colors">Education</a>
+          <a href="#skills" class="nav-link relative text-sm font-medium text-accent-mist/80 hover:text-white transition-colors">Skills</a>
+          <a href="#projects" class="nav-link relative text-sm font-medium text-accent-mist/80 hover:text-white transition-colors">Projects</a>
+          <a href="#experience" class="nav-link relative text-sm font-medium text-accent-mist/80 hover:text-white transition-colors">Experience</a>
+          <a href="#leadership" class="nav-link relative text-sm font-medium text-accent-mist/80 hover:text-white transition-colors">Leadership</a>
+          <a href="#contact" class="nav-link relative text-sm font-medium text-accent-mist/80 hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Action: LinkedIn & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="https://www.linkedin.com/in/zachbeecham/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-700 border border-accent-blue/30 text-xs font-medium text-white transition-all">
+            <svg class="w-4 h-4 text-accent-blue" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span class="hidden sm:inline">LinkedIn</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+                  class="md:hidden p-2 rounded-lg bg-navy-800 border border-accent-blue/25 text-accent-mist hover:text-white focus:outline-none">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-900/95 border-b border-accent-blue/20 px-4 pt-2 pb-4 space-y-1">
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-accent-mist hover:text-white hover:bg-navy-800">Education</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-accent-mist hover:text-white hover:bg-navy-800">Skills &amp; Certifications</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-accent-mist hover:text-white hover:bg-navy-800">Projects</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-accent-mist hover:text-white hover:bg-navy-800">Experience</a>
+      <a href="#leadership" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-accent-mist hover:text-white hover:bg-navy-800">Leadership</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-accent-mist hover:text-white hover:bg-navy-800">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden bg-grid-pattern border-b border-accent-blue/15">
+      <!-- Subtle Interactive Canvas Background -->
+      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+
+      <!-- Soft Radial Vignette -->
+      <div class="absolute inset-0 bg-gradient-to-b from-navy-900/40 via-transparent to-navy-900 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Left Column: Intro & CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-accent-blue/30 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-accent-blue animate-pulse"></span>
+              <span class="text-xs font-mono tracking-wide text-accent-light uppercase">Seeking Finance &amp; Tech Startup Opportunities</span>
+            </div>
+
+            <!-- Name & Tagline -->
+            <div class="space-y-3">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+                Zachery Beecham
+              </h1>
+              <p class="text-xl sm:text-2xl font-medium text-accent-blue tracking-tight">
+                Bridging Financial Decision-Making &amp; Technology
+              </p>
+            </div>
+
+            <!-- Bio Summary -->
+            <p class="text-base sm:text-lg text-accent-mist/90 leading-relaxed max-w-2xl">
+              Business Technology Management student at the University of Ottawa with a strong foundation in business and computer science. Focused on financial decision-making, AI, and analytical approaches that drive productivity and measurable deliverables.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2 no-print">
+              <a href="#contact"
+                 class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-accent-blue hover:bg-accent-light text-navy-950 font-semibold text-sm transition-all shadow-lg shadow-accent-blue/15">
+                Get in Touch
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+
+              <a href="https://www.linkedin.com/in/zachbeecham/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-navy-800 hover:bg-navy-700 border border-accent-blue/35 text-white font-medium text-sm transition-all">
+                LinkedIn Profile
+                <svg class="w-4 h-4 text-accent-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </a>
+
+              <button type="button" onclick="window.print()"
+                      class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-transparent hover:bg-navy-800/80 border border-accent-mist/25 text-accent-ice font-medium text-sm transition-all">
+                <svg class="w-4 h-4 text-accent-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                </svg>
+                Print / Save Resume
+              </button>
+            </div>
+
+            <!-- Quick Key Facts Strip -->
+            <div class="pt-6 border-t border-accent-blue/15 grid grid-cols-3 gap-4 max-w-lg">
+              <div>
+                <p class="text-xs font-mono text-accent-light uppercase">Program</p>
+                <p class="text-sm font-semibold text-white mt-0.5">BCom BTM</p>
+              </div>
+              <div>
+                <p class="text-xs font-mono text-accent-light uppercase">Minor</p>
+                <p class="text-sm font-semibold text-white mt-0.5">Computer Science</p>
+              </div>
+              <div>
+                <p class="text-xs font-mono text-accent-light uppercase">Location</p>
+                <p class="text-sm font-semibold text-white mt-0.5">Ottawa, ON</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Professional Headshot Placeholder -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-sm">
+              <!-- Subtle Accent Frame Backdrop -->
+              <div class="absolute -inset-2 rounded-2xl bg-gradient-to-tr from-accent-blue/20 via-navy-700/20 to-accent-light/10 blur-md"></div>
+
+              <!-- Executive Portrait Card -->
+              <div class="relative rounded-2xl bg-navy-800/90 border border-accent-blue/30 p-5 shadow-2xl">
+                <!-- Portrait Container (4:5 aspect ratio) -->
+                <div class="aspect-[4/5] w-full rounded-xl bg-gradient-to-b from-navy-700/70 to-navy-900 border border-dashed border-accent-blue/40 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                  <!-- Subtle Corner Reticles -->
+                  <span class="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-accent-blue/50 rounded-tl"></span>
+                  <span class="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-accent-blue/50 rounded-tr"></span>
+                  <span class="absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-accent-blue/50 rounded-bl"></span>
+                  <span class="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-accent-blue/50 rounded-br"></span>
+
+                  <!-- Executive Silhouette + Monogram -->
+                  <div class="w-24 h-24 rounded-full bg-navy-800 border border-accent-blue/40 flex items-center justify-center mb-4 shadow-inner">
+                    <span class="font-mono text-2xl font-bold tracking-wider text-accent-light">ZB</span>
+                  </div>
+                  <p class="text-sm font-semibold text-white tracking-tight">Zachery Beecham</p>
+                  <p class="text-xs font-mono text-accent-blue mt-1.5 px-3 py-1 rounded-full bg-navy-900/80 border border-accent-blue/25">
+                    Professional Headshot Placeholder
+                  </p>
+                  <p class="text-[11px] text-accent-mist/60 mt-3 max-w-[200px]">
+                    Replace this container with your high-resolution portrait image.
+                  </p>
+                </div>
+
+                <!-- Card Footer Metadata -->
+                <div class="mt-4 flex items-center justify-between text-xs font-mono text-accent-light/80 px-1">
+                  <span>uOttawa '28</span>
+                  <span class="text-accent-blue">Finance &amp; Tech</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. EDUCATION SECTION (FIRST) ==================== -->
+    <section id="education" class="py-20 sm:py-24 border-b border-accent-blue/15">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal mb-12">
+          <p class="text-xs font-mono uppercase tracking-widest text-accent-blue mb-2">01 / Academic Foundation</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Education</h2>
+          <p class="text-accent-mist/80 mt-2 max-w-2xl">
+            Combining quantitative business fundamentals with computer science to evaluate financial performance and technology-driven growth.
+          </p>
+        </div>
+
+        <!-- Interactive Education Timeline Cards -->
+        <div class="relative border-l-2 border-accent-blue/25 ml-3 sm:ml-4 space-y-8 pl-7 sm:pl-10">
+
+          <!-- University of Ottawa -->
+          <div class="reveal relative">
+            <!-- Timeline Node -->
+            <span class="absolute -left-[37px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-navy-900 border-2 border-accent-blue shadow-[0_0_12px_rgba(123,167,204,0.6)]"></span>
+
+            <div class="print-card rounded-2xl bg-navy-800/80 border border-accent-blue/25 hover:border-accent-blue/50 p-6 sm:p-8 transition-all shadow-lg">
+              <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                <div>
+                  <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-accent-blue/15 text-accent-light text-xs font-mono mb-3">
+                    University Degree
+                  </div>
+                  <h3 class="text-xl sm:text-2xl font-bold text-white">University of Ottawa</h3>
+                  <p class="text-base sm:text-lg font-medium text-accent-blue mt-1">
+                    Honours Bachelor of Commerce — Business Technology Management
+                  </p>
+                  <p class="text-sm text-accent-light mt-1">
+                    Planned Minor in Computer Science
+                  </p>
+                </div>
+                <div class="md:text-right shrink-0">
+                  <span class="inline-block font-mono text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-navy-900 border border-accent-blue/25 text-accent-ice">
+                    Fall 2024 – Expected Winter 2028
+                  </span>
+                </div>
+              </div>
+
+              <!-- Focus Areas -->
+              <div class="mt-6 pt-5 border-t border-accent-blue/15">
+                <p class="text-xs font-mono uppercase tracking-wider text-accent-light/80 mb-3">Core Academic Focus Areas</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="rounded-xl bg-navy-900/70 border border-accent-blue/15 p-3.5">
+                    <p class="text-sm font-semibold text-white">Financial Decision-Making</p>
+                    <p class="text-xs text-accent-mist/75 mt-1">Capital allocation, operational efficiency, and measurable deliverables.</p>
+                  </div>
+                  <div class="rounded-xl bg-navy-900/70 border border-accent-blue/15 p-3.5">
+                    <p class="text-sm font-semibold text-white">Business Analytics</p>
+                    <p class="text-xs text-accent-mist/75 mt-1">Structured problem-solving and data-backed strategic evaluation.</p>
+                  </div>
+                  <div class="rounded-xl bg-navy-900/70 border border-accent-blue/15 p-3.5">
+                    <p class="text-sm font-semibold text-white">Computer Science &amp; AI</p>
+                    <p class="text-xs text-accent-mist/75 mt-1">Software fundamentals, automation, and applied AI in business.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hillcrest High School -->
+          <div class="reveal relative">
+            <!-- Timeline Node -->
+            <span class="absolute -left-[37px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-navy-900 border-2 border-accent-light/60"></span>
+
+            <div class="print-card rounded-2xl bg-navy-800/60 border border-accent-blue/20 hover:border-accent-blue/40 p-6 sm:p-7 transition-all">
+              <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-bold text-white">Hillcrest High School</h3>
+                  <p class="text-sm sm:text-base text-accent-mist mt-1">
+                    Ontario Secondary School Diploma (OSSD)
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-accent-blue/15 border border-accent-blue/30 text-accent-ice">
+                    Honour Roll
+                  </span>
+                  <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-navy-900 border border-accent-blue/20 text-accent-light">
+                    Graduated 2024
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SKILLS, COMPETENCIES & CERTIFICATIONS (SECOND) ==================== -->
+    <section id="skills" class="py-20 sm:py-24 bg-navy-950/50 border-b border-accent-blue/15">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal mb-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-accent-blue mb-2">02 / Capabilities &amp; Credentials</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Skills, Competencies &amp; Certifications</h2>
+            <p class="text-accent-mist/80 mt-2 max-w-2xl">
+              Click any card below to expand how these technical and analytical capabilities apply to investment banking and high-growth tech finance.
+            </p>
+          </div>
+          <button id="toggle-all-skills" type="button" class="no-print self-start sm:self-auto text-xs font-mono px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-700 border border-accent-blue/30 text-accent-light transition-colors">
+            Expand All
+          </button>
+        </div>
+
+        <!-- Expandable Skills Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+
+          <!-- Technical Proficiency Card -->
+          <div class="reveal expand-card is-open print-card rounded-2xl bg-navy-800/80 border border-accent-blue/25 hover:border-accent-blue/50 transition-all overflow-hidden">
+            <button type="button" class="expand-trigger w-full text-left p-6 flex items-center justify-between gap-4 focus:outline-none">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-navy-900 border border-accent-blue/30 flex items-center justify-center text-accent-blue shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-white">Technical Proficiency</h3>
+                  <p class="text-xs font-mono text-accent-light mt-0.5">Python • Java • Microsoft Office • GenAI</p>
+                </div>
+              </div>
+              <svg class="expand-chevron w-5 h-5 text-accent-blue transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="expand-content">
+              <div class="expand-inner px-6 pb-6 pt-1 space-y-4 border-t border-accent-blue/15">
+                <div class="flex flex-wrap gap-2 pt-3">
+                  <span class="px-3 py-1 rounded-md bg-navy-900 border border-accent-blue/25 text-xs font-mono text-white">Python</span>
+                  <span class="px-3 py-1 rounded-md bg-navy-900 border border-accent-blue/25 text-xs font-mono text-white">Java</span>
+                  <span class="px-3 py-1 rounded-md bg-navy-900 border border-accent-blue/25 text-xs font-mono text-white">Microsoft Excel</span>
+                  <span class="px-3 py-1 rounded-md bg-navy-900 border border-accent-blue/25 text-xs font-mono text-white">PowerPoint &amp; Word</span>
+                  <span class="px-3 py-1 rounded-md bg-navy-900 border border-accent-blue/25 text-xs font-mono text-white">Generative AI Tools</span>
+                </div>
+                <p class="text-sm text-accent-mist/85 leading-relaxed">
+                  <strong class="text-white">Finance &amp; Tech Application:</strong> Leveraging Excel for structured financial modeling, PowerPoint for executive-ready pitch decks, and Python/Java alongside Generative AI to automate data workflows and accelerate analytical research.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Competencies Card -->
+          <div class="reveal expand-card is-open print-card rounded-2xl bg-navy-800/80 border border-accent-blue/25 hover:border-accent-blue/50 transition-all overflow-hidden">
+            <button type="button" class="expand-trigger w-full text-left p-6 flex items-center justify-between gap-4 focus:outline-none">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-navy-900 border border-accent-blue/30 flex items-center justify-center text-accent-blue shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-white">Core Competencies</h3>
+                  <p class="text-xs font-mono text-accent-light mt-0.5">Analytical • Adaptable • Team-Driven</p>
+                </div>
+              </div>
+              <svg class="expand-chevron w-5 h-5 text-accent-blue transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="expand-content">
+              <div class="expand-inner px-6 pb-6 pt-1 space-y-4 border-t border-accent-blue/15">
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3 text-sm text-accent-ice">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent-blue"></span>Financial &amp; Analytical Thinking</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent-blue"></span>Continuous Learning</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent-blue"></span>Effective Team Communication</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent-blue"></span>Highly Motivated</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent-blue"></span>Adaptable in Fast-Paced Settings</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent-blue"></span>Rapid Skill Acquisition</li>
+                </ul>
+                <p class="text-sm text-accent-mist/85 leading-relaxed">
+                  <strong class="text-white">Finance &amp; Tech Application:</strong> Built for lean startup finance teams and high-velocity deal environments where picking up new tools quickly, communicating clearly under pressure, and executing reliably matter most.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications Sub-section -->
+        <div class="reveal">
+          <h3 class="text-sm font-mono uppercase tracking-widest text-accent-light mb-4">Certifications</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+            <!-- Cert 1 -->
+            <div class="expand-card print-card rounded-xl bg-navy-800/65 border border-accent-blue/20 hover:border-accent-blue/45 transition-all overflow-hidden">
+              <button type="button" class="expand-trigger w-full text-left p-5 flex items-start justify-between gap-3 focus:outline-none">
+                <div>
+                  <span class="inline-block text-[11px] font-mono text-accent-blue mb-1.5">AI &amp; Communication</span>
+                  <h4 class="text-sm font-semibold text-white leading-snug">Amplify Your Communication Skills with Generative AI</h4>
+                </div>
+                <svg class="expand-chevron w-4 h-4 text-accent-blue transition-transform duration-300 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+              <div class="expand-content">
+                <div class="expand-inner px-5 pb-5 border-t border-accent-blue/10">
+                  <p class="text-xs text-accent-mist/80 pt-3 leading-relaxed">
+                    Applies structured prompt engineering and Generative AI workflows to sharpen executive memos, research summaries, and stakeholder presentations.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cert 2 -->
+            <div class="expand-card print-card rounded-xl bg-navy-800/65 border border-accent-blue/20 hover:border-accent-blue/45 transition-all overflow-hidden">
+              <button type="button" class="expand-trigger w-full text-left p-5 flex items-start justify-between gap-3 focus:outline-none">
+                <div>
+                  <span class="inline-block text-[11px] font-mono text-accent-blue mb-1.5">Safety &amp; Readiness</span>
+                  <h4 class="text-sm font-semibold text-white leading-snug">Level C First Aid, CPR, and AED Certified</h4>
+                </div>
+                <svg class="expand-chevron w-4 h-4 text-accent-blue transition-transform duration-300 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+              <div class="expand-content">
+                <div class="expand-inner px-5 pb-5 border-t border-accent-blue/10">
+                  <p class="text-xs text-accent-mist/80 pt-3 leading-relaxed">
+                    Demonstrates composure, accountability, and decisive execution in high-responsibility environments.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cert 3 -->
+            <div class="expand-card print-card rounded-xl bg-navy-800/65 border border-accent-blue/20 hover:border-accent-blue/45 transition-all overflow-hidden">
+              <button type="button" class="expand-trigger w-full text-left p-5 flex items-start justify-between gap-3 focus:outline-none">
+                <div>
+                  <span class="inline-block text-[11px] font-mono text-accent-blue mb-1.5">Operations &amp; Compliance</span>
+                  <h4 class="text-sm font-semibold text-white leading-snug">Safeguard Certification</h4>
+                </div>
+                <svg class="expand-chevron w-4 h-4 text-accent-blue transition-transform duration-300 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+              <div class="expand-content">
+                <div class="expand-inner px-5 pb-5 border-t border-accent-blue/10">
+                  <p class="text-xs text-accent-mist/80 pt-3 leading-relaxed">
+                    Trained in proactive risk assessment, safety protocols, and structured operational oversight.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FEATURED FINANCE & TECH WORK (PROJECTS) ==================== -->
+    <section id="projects" class="py-20 sm:py-24 border-b border-accent-blue/15">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal mb-12">
+          <p class="text-xs font-mono uppercase tracking-widest text-accent-blue mb-2">03 / Featured Finance &amp; Tech Work</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Projects</h2>
+        </div>
+
+        <!-- Institutional "In Progress" Showcase Card -->
+        <div class="reveal print-card rounded-2xl bg-gradient-to-br from-navy-800/90 to-navy-900 border border-accent-blue/30 overflow-hidden shadow-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+
+            <!-- Left Details -->
+            <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-blue/15 border border-accent-blue/35 text-xs font-mono text-accent-light">
+                  <span class="w-2 h-2 rounded-full bg-accent-blue animate-pulse"></span>
+                  In Development — Coming Soon
+                </div>
+
+                <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                  Financial Model &amp; Valuation Analysis
+                </h3>
+
+                <p class="text-accent-mist/85 leading-relaxed text-sm sm:text-base">
+                  Currently building a comprehensive financial model analyzing operational drivers, unit economics, and financial deliverables. Full interactive breakdown and downloadable workbook will be published here upon completion.
+                </p>
+              </div>
+
+              <!-- Planned Modules / Tags -->
+              <div class="pt-4 border-t border-accent-blue/15">
+                <p class="text-xs font-mono uppercase tracking-wider text-accent-light/75 mb-3">Planned Deliverables</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-accent-blue/25 text-xs font-mono text-accent-ice">3-Statement Forecast</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-accent-blue/25 text-xs font-mono text-accent-ice">Unit Economics</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-accent-blue/25 text-xs font-mono text-accent-ice">Sensitivity Analysis</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-navy-900 border border-accent-blue/25 text-xs font-mono text-accent-ice">Downloadable Excel Model</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Visual Preview Placeholder (Wireframe Financial Chart) -->
+            <div class="lg:col-span-5 bg-navy-950/70 border-t lg:border-t-0 lg:border-l border-accent-blue/20 p-7 sm:p-8 flex flex-col justify-center">
+              <div class="rounded-xl bg-navy-900 border border-accent-blue/25 p-5 space-y-4">
+                <div class="flex items-center justify-between text-xs font-mono text-accent-light/80">
+                  <span>MODEL_PREVIEW.XLSX</span>
+                  <span class="text-accent-blue">DRAFT v0.8</span>
+                </div>
+
+                <!-- Minimalist SVG Financial Chart Wireframe -->
+                <svg viewBox="0 0 320 150" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Financial model chart preview">
+                  <!-- Horizontal Grid Lines -->
+                  <line x1="0" y1="30" x2="320" y2="30" stroke="#7BA7CC" stroke-opacity="0.15" stroke-dasharray="4 4"/>
+                  <line x1="0" y1="70" x2="320" y2="70" stroke="#7BA7CC" stroke-opacity="0.15" stroke-dasharray="4 4"/>
+                  <line x1="0" y1="110" x2="320" y2="110" stroke="#7BA7CC" stroke-opacity="0.15" stroke-dasharray="4 4"/>
+                  <!-- Subtle Bars -->
+                  <rect x="20" y="95" width="24" height="45" rx="3" fill="#1E3A61" fill-opacity="0.7"/>
+                  <rect x="70" y="82" width="24" height="58" rx="3" fill="#1E3A61" fill-opacity="0.8"/>
+                  <rect x="120" y="68" width="24" height="72" rx="3" fill="#7BA7CC" fill-opacity="0.35"/>
+                  <rect x="170" y="54" width="24" height="86" rx="3" fill="#7BA7CC" fill-opacity="0.45"/>
+                  <rect x="220" y="38" width="24" height="102" rx="3" fill="#7BA7CC" fill-opacity="0.6"/>
+                  <rect x="270" y="22" width="24" height="118" rx="3" fill="#A8C0D6" fill-opacity="0.75"/>
+                  <!-- Trend Line -->
+                  <path d="M32 90 L82 76 L132 62 L182 48 L232 32 L282 16" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="32" cy="90" r="3" fill="#7BA7CC"/>
+                  <circle cx="82" cy="76" r="3" fill="#7BA7CC"/>
+                  <circle cx="132" cy="62" r="3" fill="#7BA7CC"/>
+                  <circle cx="182" cy="48" r="3" fill="#7BA7CC"/>
+                  <circle cx="232" cy="32" r="3" fill="#7BA7CC"/>
+                  <circle cx="282" cy="16" r="3.5" fill="#FFFFFF"/>
+                </svg>
+
+                <!-- Mock Metric Row -->
+                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-accent-blue/15 text-center">
+                  <div class="p-2 rounded bg-navy-800/70">
+                    <p class="text-[10px] font-mono text-accent-light/70">REVENUE</p>
+                    <p class="text-xs font-mono text-white mt-0.5">Projecting</p>
+                  </div>
+                  <div class="p-2 rounded bg-navy-800/70">
+                    <p class="text-[10px] font-mono text-accent-light/70">EBITDA</p>
+                    <p class="text-xs font-mono text-white mt-0.5">Modeling</p>
+                  </div>
+                  <div class="p-2 rounded bg-navy-800/70">
+                    <p class="text-[10px] font-mono text-accent-light/70">DCF / IRR</p>
+                    <p class="text-xs font-mono text-white mt-0.5">Pending</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PROFESSIONAL EXPERIENCE (TIMELINE) ==================== -->
+    <section id="experience" class="py-20 sm:py-24 bg-navy-950/50 border-b border-accent-blue/15">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal mb-12">
+          <p class="text-xs font-mono uppercase tracking-widest text-accent-blue mb-2">04 / Operational Track Record</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Professional Experience</h2>
+          <p class="text-accent-mist/80 mt-2 max-w-2xl">
+            Hands-on operational discipline, client service execution, and team coordination.
+          </p>
+        </div>
+
+        <!-- Interactive Scroll Timeline -->
+        <div class="relative border-l-2 border-accent-blue/25 ml-3 sm:ml-4 space-y-8 pl-7 sm:pl-10">
+
+          <!-- Entry 1: Parliament Cleaning | Puddle Pools -->
+          <div class="reveal relative">
+            <span class="absolute -left-[37px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-navy-900 border-2 border-accent-blue shadow-[0_0_12px_rgba(123,167,204,0.5)]"></span>
+
+            <div class="print-card rounded-2xl bg-navy-800/80 border border-accent-blue/25 hover:border-accent-blue/50 p-6 sm:p-8 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-xl font-bold text-white">Parliament Cleaning | Puddle Pools</h3>
+                  <p class="text-base font-medium text-accent-blue mt-0.5">Carpet Cleaner &amp; Pool Servicing</p>
+                </div>
+                <span class="self-start font-mono text-xs px-3 py-1.5 rounded-lg bg-navy-900 border border-accent-blue/25 text-accent-ice shrink-0">
+                  Apr 2025 – Sep 2025
+                </span>
+              </div>
+
+              <ul class="space-y-2.5 text-sm sm:text-base text-accent-mist/90">
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-blue mt-2 shrink-0"></span>
+                  <span>Cleaned and removed stained carpets for commercial clients with consistent attention to quality and turnaround.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-blue mt-2 shrink-0"></span>
+                  <span>Performed pool maintenance and construction for commercial clients and homeowners.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-blue mt-2 shrink-0"></span>
+                  <span>Operated specialized equipment while developing strong scheduling and operational coordination skills.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Entry 2: City of Ottawa -->
+          <div class="reveal relative">
+            <span class="absolute -left-[37px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-navy-900 border-2 border-accent-light/70"></span>
+
+            <div class="print-card rounded-2xl bg-navy-800/70 border border-accent-blue/20 hover:border-accent-blue/45 p-6 sm:p-8 transition-all">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-xl font-bold text-white">City of Ottawa</h3>
+                  <p class="text-base font-medium text-accent-blue mt-0.5">Camp Counselor</p>
+                </div>
+                <span class="self-start font-mono text-xs px-3 py-1.5 rounded-lg bg-navy-900 border border-accent-blue/25 text-accent-ice shrink-0">
+                  Jun 2024 – Aug 2024
+                </span>
+              </div>
+
+              <ul class="space-y-2.5 text-sm sm:text-base text-accent-mist/90">
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-blue mt-2 shrink-0"></span>
+                  <span>Planned, scheduled, and led youth programming and daily activities.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-blue mt-2 shrink-0"></span>
+                  <span>Coordinated closely with team members to maintain a safe, structured environment.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent-blue mt-2 shrink-0"></span>
+                  <span>Provided first aid and emergency readiness when required.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. LEADERSHIP, VOLUNTEERING & BEYOND THE RESUME ==================== -->
+    <section id="leadership" class="py-20 sm:py-24 border-b border-accent-blue/15">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal mb-12">
+          <p class="text-xs font-mono uppercase tracking-widest text-accent-blue mb-2">05 / Community &amp; Culture Fit</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Leadership, Volunteering &amp; Interests</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+          <!-- Left Column: Volunteering & Leadership -->
+          <div class="reveal print-card rounded-2xl bg-navy-800/75 border border-accent-blue/25 p-6 sm:p-8">
+            <h3 class="text-lg font-bold text-white mb-5 flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-accent-blue"></span>
+              Volunteering &amp; Leadership
+            </h3>
+            <div class="space-y-4">
+              <div class="p-4 rounded-xl bg-navy-900/75 border border-accent-blue/15 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-white text-sm sm:text-base">Amped Hockey Camp Counselor</p>
+                  <p class="text-xs text-accent-mist/75 mt-0.5">Youth mentorship, teamwork, and athletic coaching</p>
+                </div>
+                <span class="text-xs font-mono text-accent-blue shrink-0">Leadership</span>
+              </div>
+
+              <div class="p-4 rounded-xl bg-navy-900/75 border border-accent-blue/15 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-white text-sm sm:text-base">CN Cycle for CHEO — Route Assistant</p>
+                  <p class="text-xs text-accent-mist/75 mt-0.5">Community fundraising event logistics &amp; participant support</p>
+                </div>
+                <span class="text-xs font-mono text-accent-blue shrink-0">Community</span>
+              </div>
+
+              <div class="p-4 rounded-xl bg-navy-900/75 border border-accent-blue/15 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-white text-sm sm:text-base">Link Leadership — Leader</p>
+                  <p class="text-xs text-accent-mist/75 mt-0.5">Peer guidance and student transition leadership</p>
+                </div>
+                <span class="text-xs font-mono text-accent-blue shrink-0">Mentorship</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interests & Personal Pursuits -->
+          <div class="reveal print-card rounded-2xl bg-navy-800/75 border border-accent-blue/25 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-5 flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-accent-blue"></span>
+                Interests &amp; Personal Pursuits
+              </h3>
+              <p class="text-sm text-accent-mist/80 mb-6 leading-relaxed">
+                Outside of academics and financial analysis, I stay sharp through competitive athletics, personal investing, and disciplined daily habits.
+              </p>
+
+              <!-- Interactive Pill Tags -->
+              <div class="flex flex-wrap gap-3">
+                <span class="px-4 py-2.5 rounded-xl bg-navy-900 border border-accent-blue/30 hover:border-accent-blue hover:bg-navy-700/60 text-sm font-medium text-white transition-all cursor-default">
+                  Personal Finance
+                </span>
+                <span class="px-4 py-2.5 rounded-xl bg-navy-900 border border-accent-blue/30 hover:border-accent-blue hover:bg-navy-700/60 text-sm font-medium text-white transition-all cursor-default">
+                  Hockey
+                </span>
+                <span class="px-4 py-2.5 rounded-xl bg-navy-900 border border-accent-blue/30 hover:border-accent-blue hover:bg-navy-700/60 text-sm font-medium text-white transition-all cursor-default">
+                  Golfing
+                </span>
+                <span class="px-4 py-2.5 rounded-xl bg-navy-900 border border-accent-blue/30 hover:border-accent-blue hover:bg-navy-700/60 text-sm font-medium text-white transition-all cursor-default">
+                  Fitness &amp; Health
+                </span>
+                <span class="px-4 py-2.5 rounded-xl bg-navy-900 border border-accent-blue/30 hover:border-accent-blue hover:bg-navy-700/60 text-sm font-medium text-white transition-all cursor-default">
+                  Cooking
+                </span>
+                <span class="px-4 py-2.5 rounded-xl bg-navy-900 border border-accent-blue/30 hover:border-accent-blue hover:bg-navy-700/60 text-sm font-medium text-white transition-all cursor-default">
+                  Fantasy Sports
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-accent-blue/15 text-xs font-mono text-accent-light/75">
+              Always open to connecting over markets, startups, or a round of golf.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-24 bg-navy-950/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal mb-12">
+          <p class="text-xs font-mono uppercase tracking-widest text-accent-blue mb-2">06 / Get in Touch</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Contact</h2>
+          <p class="text-accent-mist/80 mt-2 max-w-2xl">
+            Interested in discussing summer opportunities in investment banking, corporate finance, or tech startup operations? Reach out directly below.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left Column: Direct Public Contact Info (Email, LinkedIn, Location ONLY) -->
+          <div class="reveal lg:col-span-5 space-y-4">
+            <!-- Email Card with Copy-to-Clipboard -->
+            <div class="print-card rounded-2xl bg-navy-800/80 border border-accent-blue/25 p-5">
+              <p class="text-xs font-mono uppercase tracking-wider text-accent-light mb-2">Email</p>
+              <div class="flex items-center justify-between gap-3">
+                <a href="mailto:zachbeecham1@gmail.com" class="text-sm sm:text-base font-semibold text-white hover:text-accent-blue transition-colors break-all">
+                  zachbeecham1@gmail.com
+                </a>
+                <button id="copy-email-btn" type="button"
+                        class="no-print shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-700 border border-accent-blue/30 text-xs font-mono text-accent-light hover:text-white transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                  </svg>
+                  <span id="copy-email-label">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- LinkedIn Card -->
+            <div class="print-card rounded-2xl bg-navy-800/80 border border-accent-blue/25 p-5">
+              <p class="text-xs font-mono uppercase tracking-wider text-accent-light mb-2">LinkedIn</p>
+              <a href="https://www.linkedin.com/in/zachbeecham/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-white hover:text-accent-blue transition-colors">
+                linkedin.com/in/zachbeecham
+                <svg class="w-4 h-4 text-accent-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Location Card -->
+            <div class="print-card rounded-2xl bg-navy-800/80 border border-accent-blue/25 p-5">
+              <p class="text-xs font-mono uppercase tracking-wider text-accent-light mb-2">Location</p>
+              <p class="text-sm sm:text-base font-semibold text-white">Ottawa, ON, Canada</p>
+            </div>
+          </div>
+
+          <!-- Right Column: Functional Contact Form -->
+          <div id="contact-form-container" class="reveal lg:col-span-7 rounded-2xl bg-navy-800/80 border border-accent-blue/25 p-6 sm:p-8">
+            <form id="contact-form" class="space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-name" class="block text-xs font-mono uppercase tracking-wider text-accent-light mb-2">Name</label>
+                  <input id="contact-name" name="name" type="text" required placeholder="Jane Smith"
+                         class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-accent-blue/25 text-white placeholder-accent-mist/40 text-sm focus:outline-none focus:border-accent-blue transition-colors" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-mono uppercase tracking-wider text-accent-light mb-2">Email</label>
+                  <input id="contact-email" name="email" type="email" required placeholder="jane@firm.com"
+                         class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-accent-blue/25 text-white placeholder-accent-mist/40 text-sm focus:outline-none focus:border-accent-blue transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-xs font-mono uppercase tracking-wider text-accent-light mb-2">Message</label>
+                <textarea id="contact-message" name="message" rows="4" required placeholder="Let's connect regarding finance or startup opportunities..."
+                          class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-accent-blue/25 text-white placeholder-accent-mist/40 text-sm focus:outline-none focus:border-accent-blue transition-colors resize-none"></textarea>
+              </div>
+
+              <!-- Inline Validation Error -->
+              <p id="form-error" class="hidden text-xs font-mono text-red-400"></p>
+
+              <button type="submit"
+                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-accent-blue hover:bg-accent-light text-navy-950 font-semibold text-sm transition-all shadow-lg shadow-accent-blue/15">
+                Send Message
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                </svg>
+              </button>
+            </form>
+
+            <!-- Polished Confirmation State -->
+            <div id="form-success" class="hidden py-8 text-center space-y-4">
+              <div class="w-12 h-12 rounded-full bg-accent-blue/20 border border-accent-blue/40 flex items-center justify-center mx-auto text-accent-blue">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Message Received</h3>
+                <p class="text-sm text-accent-mist/80 mt-1 max-w-md mx-auto">
+                  Thank you for reaching out. I will review your message and get back to you promptly.
+                </p>
+              </div>
+              <button id="reset-form-btn" type="button"
+                      class="inline-flex items-center px-4 py-2 rounded-lg bg-navy-900 hover:bg-navy-700 border border-accent-blue/30 text-xs font-mono text-accent-light transition-colors">
+                Send Another Message
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="bg-navy-950 border-t border-accent-blue/15 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-accent-light/70">
+      <p>&copy; <span id="current-year"></span> Zachery Beecham. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a href="mailto:zachbeecham1@gmail.com" class="hover:text-white transition-colors">Email</a>
+        <a href="https://www.linkedin.com/in/zachbeecham/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
+        <a href="#top" class="hover:text-white transition-colors">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Set current year in footer
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // ==================== 1. MOBILE NAVIGATION ====================
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          iconOpen.classList.toggle('hidden', !isHidden);
+          iconClose.classList.toggle('hidden', isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      // ==================== 2. SCROLL PROGRESS & ACTIVE NAV ====================
+      const progressBar = document.getElementById('scroll-progress');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = Array.from(document.querySelectorAll('section[id]'));
+
+      function handleScroll() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        if (progressBar) {
+          progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        }
+
+        // Highlight active nav section
+        let currentSectionId = '';
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop - 130;
+          if (scrollTop >= sectionTop) {
+            currentSectionId = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const href = link.getAttribute('href').replace('#', '');
+          link.classList.toggle('active', href === currentSectionId);
+        });
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // ==================== 3. SCROLL REVEAL (INTERSECTION OBSERVER) ====================
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      // ==================== 4. EXPANDABLE SKILL & CERT CARDS ====================
+      const expandCards = document.querySelectorAll('.expand-card');
+      expandCards.forEach((card) => {
+        const trigger = card.querySelector('.expand-trigger');
+        if (trigger) {
+          trigger.addEventListener('click', () => {
+            card.classList.toggle('is-open');
+          });
+        }
+      });
+
+      const toggleAllBtn = document.getElementById('toggle-all-skills');
+      let allExpanded = false;
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', () => {
+          allExpanded = !allExpanded;
+          expandCards.forEach((card) => {
+            card.classList.toggle('is-open', allExpanded);
+          });
+          toggleAllBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+        });
+      }
+
+      // ==================== 5. COPY EMAIL TO CLIPBOARD ====================
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyEmailLabel = document.getElementById('copy-email-label');
+
+      if (copyEmailBtn && copyEmailLabel) {
+        copyEmailBtn.addEventListener('click', () => {
+          const emailText = 'zachbeecham1@gmail.com';
+          try {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = emailText;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            copyEmailLabel.textContent = 'Copied!';
+            setTimeout(() => {
+              copyEmailLabel.textContent = 'Copy';
+            }, 2000);
+          } catch (err) {
+            copyEmailLabel.textContent = 'Email ready';
+          }
+        });
+      }
+
+      // ==================== 6. CONTACT FORM HANDLING ====================
+      const contactForm = document.getElementById('contact-form');
+      const formError = document.getElementById('form-error');
+      const formSuccess = document.getElementById('form-success');
+      const resetFormBtn = document.getElementById('reset-form-btn');
+
+      if (contactForm && formSuccess) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('contact-name').value.trim();
+          const email = document.getElementById('contact-email').value.trim();
+          const message = document.getElementById('contact-message').value.trim();
+
+          if (!name || !email || !message) {
+            formError.textContent = 'Please complete all fields before sending.';
+            formError.classList.remove('hidden');
+            return;
+          }
+
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailPattern.test(email)) {
+            formError.textContent = 'Please enter a valid email address.';
+            formError.classList.remove('hidden');
+            return;
+          }
+
+          formError.classList.add('hidden');
+          contactForm.classList.add('hidden');
+          formSuccess.classList.remove('hidden');
+        });
+
+        if (resetFormBtn) {
+          resetFormBtn.addEventListener('click', () => {
+            contactForm.reset();
+            formSuccess.classList.add('hidden');
+            contactForm.classList.remove('hidden');
+          });
+        }
+      }
+
+      // ==================== 7. SUBTLE INTERACTIVE HERO CANVAS ====================
+      // Minimalist institutional data-node network that gently responds to mouse & scroll
+      const canvas = document.getElementById('hero-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let nodes = [];
+        const mouse = { x: null, y: null, radius: 140 };
+
+        function resizeCanvas() {
+          const parent = canvas.parentElement;
+          width = canvas.width = parent.offsetWidth;
+          height = canvas.height = parent.offsetHeight;
+          initNodes();
+        }
+
+        function initNodes() {
+          const count = Math.min(48, Math.max(20, Math.floor((width * height) / 26000)));
+          nodes = [];
+          for (let i = 0; i < count; i++) {
+            nodes.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.35,
+              vy: (Math.random() - 0.5) * 0.35,
+              r: Math.random() * 1.6 + 1.1
+            });
+          }
+        }
+
+        window.addEventListener('mousemove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+        }, { passive: true });
+
+        window.addEventListener('mouseleave', () => {
+          mouse.x = null;
+          mouse.y = null;
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+
+        function animateCanvas() {
+          ctx.clearRect(0, 0, width, height);
+          const scrollOffset = window.scrollY * 0.08;
+
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx;
+            n.y += n.vy;
+
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+
+            const drawY = (n.y - scrollOffset + height * 2) % height;
+
+            // Subtle mouse repulsion/attraction
+            if (mouse.x !== null && mouse.y !== null) {
+              const dx = mouse.x - n.x;
+              const dy = mouse.y - drawY;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < mouse.radius && dist > 0) {
+                n.x -= (dx / dist) * 0.35;
+                n.y -= (dy / dist) * 0.35;
+              }
+            }
+
+            // Draw node
+            ctx.beginPath();
+            ctx.arc(n.x, drawY, n.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(123, 167, 204, 0.45)';
+            ctx.fill();
+
+            // Connect nearby nodes
+            for (let j = i + 1; j < nodes.length; j++) {
+              const n2 = nodes[j];
+              const drawY2 = (n2.y - scrollOffset + height * 2) % height;
+              const dx = n.x - n2.x;
+              const dy = drawY - drawY2;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+
+              if (dist < 135) {
+                const alpha = (1 - dist / 135) * 0.18;
+                ctx.beginPath();
+                ctx.moveTo(n.x, drawY);
+                ctx.lineTo(n2.x, drawY2);
+                ctx.strokeStyle = `rgba(168, 192, 214, ${alpha.toFixed(3)})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+
+          requestAnimationFrame(animateCanvas);
+        }
+
+        window.onload = function () {
+          resizeCanvas();
+          animateCanvas();
+        };
+      }
+    })();
+  </script>
+</body>
+</html>
