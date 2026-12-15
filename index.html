@@ -8,12 +8,12 @@
   <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Tailwind Configuration: Light Blue Primary, Deep Dark Navy Secondary, Crisp White Base -->
+  <!-- Tailwind Configuration: Crisp White, Cool Slate, Vibrant Light Blue Primary, Rich Dark Navy Secondary -->
   <script>
     tailwind.config = {
       theme: {
@@ -32,16 +32,17 @@
               400: '#38BDF8',
               500: '#0EA5E9',
               600: '#0284C7',
-              700: '#2563EB',
+              700: '#0369A1',
             },
             navysec: {
-              950: '#081829',
-              900: '#0F2942',
-              800: '#1E3A5F',
-              700: '#2B4C7E',
-              100: '#E6EEF8',
+              950: '#071324',
+              900: '#0B1F3A',
+              800: '#0F2942',
+              700: '#1B3B66',
+              600: '#2A528A',
+              100: '#E2E8F0',
             },
-            ic tint: '#F3F8FF',
+            slatebase: '#F1F5F9',
           }
         }
       }
@@ -49,23 +50,18 @@
   </script>
 
   <style>
-    /* Crisp White Base Theme */
+    /* Crisp Pure White & Cool Slate Foundation */
     body {
       background-color: #FFFFFF;
-      color: #0F2942;
+      color: #0B1F3A;
       overflow-x: hidden;
     }
 
-    /* Ultra-soft Ice-Blue Alternate Section Surface */
-    .bg-ice-surface {
-      background-color: #F3F8FF;
-    }
-
-    /* Scroll Reveal Animations */
+    /* Scroll Reveal Animations with Safe Fallback */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
       opacity: 1;
@@ -76,7 +72,7 @@
     .expand-content {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
       opacity: 0;
     }
     .expand-card.is-open .expand-content {
@@ -90,10 +86,10 @@
       transform: rotate(180deg);
     }
 
-    /* Active Navigation Underline */
+    /* Active Navigation Scroll-Spy Styling */
     .nav-link.active {
-      color: #0EA5E9;
-      font-weight: 600;
+      color: #0284C7;
+      font-weight: 700;
     }
     .nav-link.active::after {
       content: '';
@@ -102,8 +98,44 @@
       right: 0;
       bottom: -4px;
       height: 2.5px;
-      background-color: #0EA5E9;
+      background-color: #0284C7;
       border-radius: 9999px;
+    }
+
+    /* Custom Range Sliders for Valuation Sensitivity Sandbox */
+    input[type="range"].navy-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #1B3B66;
+      outline: none;
+    }
+    input[type="range"].navy-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #38BDF8;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"].navy-slider::-webkit-slider-thumb:hover {
+      background: #0EA5E9;
+      transform: scale(1.12);
+    }
+    input[type="range"].navy-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #38BDF8;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
     /* Custom Scrollbar */
@@ -111,32 +143,34 @@
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #F3F8FF;
+      background: #F1F5F9;
     }
     ::-webkit-scrollbar-thumb {
-      background: #BAE6FD;
+      background: #94A3B8;
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #0EA5E9;
+      background: #0284C7;
     }
 
-    /* Clean Print Styles for "Print / Save Resume" */
+    /* Clean Print Styles for "Save Resume" */
     @media print {
       body {
         background: #FFFFFF !important;
-        color: #0F2942 !important;
+        color: #0B1F3A !important;
       }
-      #hero-canvas, #scroll-progress, header, #contact-form-container, .no-print, #toast-notification {
+      #hero-canvas, #scroll-progress, header, .no-print, #toast-notification {
         display: none !important;
       }
-      .bg-ice-surface, section {
+      section {
         background: #FFFFFF !important;
+        color: #0B1F3A !important;
         padding-top: 1.25rem !important;
         padding-bottom: 1.25rem !important;
       }
       .print-card {
         background: #FFFFFF !important;
+        color: #0B1F3A !important;
         border: 1px solid #CBD5E1 !important;
         box-shadow: none !important;
       }
@@ -153,54 +187,61 @@
 </head>
 <body class="font-sans antialiased selection:bg-skyprime-200 selection:text-navysec-900">
 
-  <!-- Top Light-Blue Scroll Progress Bar -->
-  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-skyprime-500 via-skyprime-400 to-navysec-900 z-50 transition-all duration-75" style="width: 0%;"></div>
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-navysec-900 via-skyprime-600 to-skyprime-400 z-50 transition-all duration-75" style="width: 0%;"></div>
 
   <!-- Copy Confirmation Toast Notification -->
   <div id="toast-notification" role="status" aria-live="polite"
-       class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-navysec-900 text-white text-xs font-mono shadow-xl border border-skyprime-400/40 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
-    <span class="w-2 h-2 rounded-full bg-skyprime-400"></span>
+       class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-navysec-900 text-white text-xs font-mono shadow-xl border border-skyprime-400/50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+    <span class="w-2.5 h-2.5 rounded-full bg-skyprime-400"></span>
     <span id="toast-text">Copied zachbeecham1@gmail.com to clipboard</span>
   </div>
 
-  <!-- Sticky Frosted-White Navigation Bar -->
-  <header class="fixed top-0 inset-x-0 z-40 bg-white/85 backdrop-blur-md border-b border-skyprime-100">
+  <!-- Sticky High-Contrast Navigation Bar -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-300 shadow-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
+      <div class="flex items-center justify-between h-16 gap-3">
         <!-- Brand Monogram & Name -->
-        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-skyprime-500 to-skyprime-700 flex items-center justify-center font-mono text-sm font-bold text-white shadow-sm shadow-skyprime-500/25 group-hover:scale-105 transition-transform">
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-navysec-900 border border-skyprime-400/40 flex items-center justify-center font-mono text-sm font-bold text-white shadow-sm group-hover:bg-skyprime-600 transition-colors">
             ZB
           </div>
           <div class="flex flex-col">
-            <span class="font-display text-sm font-bold tracking-tight text-navysec-900">Zachery Beecham</span>
-            <span class="text-[11px] font-mono text-skyprime-600 hidden sm:block">Finance &amp; Business Tech</span>
+            <span class="font-display text-sm font-extrabold tracking-tight text-navysec-900">Zachery Beecham</span>
+            <span class="text-[11px] font-mono font-semibold text-skyprime-600 hidden sm:block">Finance &amp; Business Tech</span>
           </div>
         </a>
 
-        <!-- Desktop Navigation Links (Exact Section Order) -->
-        <nav class="hidden md:flex items-center gap-6" aria-label="Main Navigation">
-          <a href="#education" class="nav-link relative text-sm font-medium text-navysec-800/80 hover:text-skyprime-600 transition-colors">Education</a>
-          <a href="#financial-models" class="nav-link relative text-sm font-medium text-navysec-800/80 hover:text-skyprime-600 transition-colors">Financial Models</a>
-          <a href="#skills" class="nav-link relative text-sm font-medium text-navysec-800/80 hover:text-skyprime-600 transition-colors">Skills</a>
-          <a href="#experience" class="nav-link relative text-sm font-medium text-navysec-800/80 hover:text-skyprime-600 transition-colors">Experience</a>
-          <a href="#leadership" class="nav-link relative text-sm font-medium text-navysec-800/80 hover:text-skyprime-600 transition-colors">Leadership</a>
-          <a href="#contact" class="nav-link relative text-sm font-medium text-navysec-800/80 hover:text-skyprime-600 transition-colors">Contact</a>
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Main Navigation">
+          <a href="#education" class="nav-link relative text-sm font-semibold text-navysec-900/80 hover:text-skyprime-600 transition-colors">Education</a>
+          <a href="#financial-models" class="nav-link relative text-sm font-semibold text-navysec-900/80 hover:text-skyprime-600 transition-colors">Financial Models</a>
+          <a href="#skills" class="nav-link relative text-sm font-semibold text-navysec-900/80 hover:text-skyprime-600 transition-colors">Skills</a>
+          <a href="#experience" class="nav-link relative text-sm font-semibold text-navysec-900/80 hover:text-skyprime-600 transition-colors">Experience</a>
+          <a href="#leadership" class="nav-link relative text-sm font-semibold text-navysec-900/80 hover:text-skyprime-600 transition-colors">Leadership</a>
         </nav>
 
-        <!-- Right Actions: Print / Save Resume & Mobile Menu -->
-        <div class="flex items-center gap-2.5">
+        <!-- Always-Visible High-Contrast Action Buttons -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <a href="https://www.linkedin.com/in/zachbeecham/" target="_blank" rel="noopener noreferrer"
+             class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navysec-900 hover:bg-skyprime-600 text-white text-xs font-semibold shadow-sm transition-colors">
+            <svg class="w-3.5 h-3.5 text-skyprime-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
           <button type="button" onclick="window.print()"
-                  class="no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-skyprime-50 hover:bg-skyprime-100 border border-skyprime-200 text-xs font-semibold text-navysec-900 transition-all">
-            <svg class="w-4 h-4 text-skyprime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-skyprime-600 hover:bg-navysec-900 text-white text-xs font-semibold shadow-sm transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
             </svg>
-            <span class="hidden sm:inline">Print / Save Resume</span>
+            <span>Save Resume</span>
           </button>
 
           <!-- Mobile Hamburger -->
           <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
-                  class="md:hidden p-2 rounded-xl bg-skyprime-50 border border-skyprime-200 text-navysec-900 hover:bg-skyprime-100 focus:outline-none">
+                  class="lg:hidden p-2 rounded-xl bg-slatebase border border-slate-300 text-navysec-900 hover:bg-skyprime-100">
             <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
@@ -213,34 +254,34 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-skyprime-100 px-4 pt-2 pb-4 space-y-1">
-      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-navysec-900 hover:bg-skyprime-50">Education</a>
-      <a href="#financial-models" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-navysec-900 hover:bg-skyprime-50">Financial Models</a>
-      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-navysec-900 hover:bg-skyprime-50">Skills &amp; Certifications</a>
-      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-navysec-900 hover:bg-skyprime-50">Experience</a>
-      <a href="#leadership" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-navysec-900 hover:bg-skyprime-50">Leadership</a>
-      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-navysec-900 hover:bg-skyprime-50">Contact</a>
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-300 px-4 pt-2 pb-4 space-y-1 shadow-md">
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-navysec-900 hover:bg-skyprime-50">Education</a>
+      <a href="#financial-models" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-navysec-900 hover:bg-skyprime-50">Financial Models</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-navysec-900 hover:bg-skyprime-50">Skills &amp; Certifications</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-navysec-900 hover:bg-skyprime-50">Experience</a>
+      <a href="#leadership" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-navysec-900 hover:bg-skyprime-50">Leadership &amp; Volunteering</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-navysec-900 hover:bg-skyprime-50">Contact</a>
     </div>
   </header>
 
   <!-- Main Content -->
   <main id="top">
 
-    <!-- ==================== HERO / START SCREEN (NO GRIDS — FLOWING BÉZIER RIBBONS) ==================== -->
-    <section class="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden bg-gradient-to-b from-white via-skyprime-50/40 to-white border-b border-skyprime-100">
-      <!-- Interactive Flowing Capital-Flow Wave Canvas -->
+    <!-- ==================== HERO SECTION (SLOW IDLE WAVE, HIGH CURSOR TOUCH RESPONSE) ==================== -->
+    <section id="hero-section" class="relative min-h-[88vh] flex items-center pt-24 pb-16 overflow-hidden bg-white border-b border-slate-300">
+      <!-- Interactive Flowing Wave Canvas (NO Grids) -->
       <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
       <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-          <!-- Left Column: Intro & Light-Blue Primary CTAs -->
+          <!-- Left Column: Intro & Always-Visible High-Contrast CTAs -->
           <div class="lg:col-span-7 space-y-6">
-            <!-- Status Pill -->
-            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-skyprime-200 shadow-sm">
-              <span class="w-2.5 h-2.5 rounded-full bg-skyprime-500 animate-pulse"></span>
-              <span class="text-xs font-mono font-medium tracking-wide text-navysec-900">
-                Open to Summer Finance &amp; Strategy Opportunities
+            <!-- Eyebrow Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navysec-900 text-white shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-skyprime-400"></span>
+              <span class="text-xs font-mono font-semibold tracking-wide">
+                BCom Business Technology Management &bull; Planned CS Minor
               </span>
             </div>
 
@@ -249,101 +290,94 @@
               <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-navysec-900 leading-[1.08]">
                 Zachery Beecham
               </h1>
-              <p class="text-lg sm:text-xl font-semibold text-skyprime-600 leading-snug">
-                Business Technology Management &amp; Computer Science Student <span class="text-navysec-800/40">|</span> Aspiring Investment Banking &amp; Tech Startup Finance Analyst
+              <p class="text-lg sm:text-xl font-bold text-skyprime-600 leading-snug">
+                Targeting Investment Banking &amp; Tech Startup Finance Roles
               </p>
             </div>
 
-            <!-- Concise Bio -->
-            <p class="text-base sm:text-lg text-navysec-800/85 leading-relaxed max-w-2xl">
-              University of Ottawa Honours BCom student combining quantitative business strategy with computer science. Driven by financial decision-making, analytical modeling, applied AI, and operational deliverables that accelerate growth.
-            </p>
+            <!-- Resume-Aligned Bio Summary -->
+            <div class="rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-300 p-5 shadow-xs">
+              <p class="text-base text-navysec-900/90 leading-relaxed">
+                Business Technology Management student at the <strong class="font-bold text-navysec-900">University of Ottawa</strong> with a strong foundation in business and computer science. Focused on <strong class="font-bold text-skyprime-700">financial decision-making, AI, and analytical execution</strong> to drive productivity and measurable deliverables.
+              </p>
+            </div>
 
-            <!-- Primary Light-Blue CTA Buttons -->
-            <div class="flex flex-wrap items-center gap-3.5 pt-2 no-print">
+            <!-- Three Clearly Visible, High-Contrast CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-1 no-print">
               <a href="#financial-models"
-                 class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-skyprime-500 hover:bg-skyprime-600 text-white font-semibold text-sm transition-all shadow-lg shadow-skyprime-500/25">
-                Explore Financial Model
+                 class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-skyprime-600 hover:bg-navysec-900 text-white font-semibold text-sm transition-colors shadow-md">
+                <span>Explore Financial Model</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
                 </svg>
               </a>
 
               <a href="https://www.linkedin.com/in/zachbeecham/" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-skyprime-50 border border-skyprime-300 text-navysec-900 font-semibold text-sm transition-all shadow-sm">
-                <svg class="w-4 h-4 text-skyprime-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                 class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-navysec-900 hover:bg-skyprime-600 text-white font-semibold text-sm transition-colors shadow-md">
+                <svg class="w-4 h-4 text-skyprime-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
                 </svg>
-                Connect on LinkedIn
+                <span>Connect on LinkedIn</span>
               </a>
 
               <button type="button" data-copy-email
-                      class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-navysec-900 hover:bg-navysec-800 text-white font-medium text-sm transition-all shadow-sm">
-                <svg class="w-4 h-4 text-skyprime-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-navysec-900 border-2 border-navysec-900 text-navysec-900 hover:text-white font-semibold text-sm transition-colors shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
                 </svg>
                 <span class="copy-btn-text">Copy Email</span>
               </button>
             </div>
-
-            <!-- Key Credentials Strip -->
-            <div class="pt-6 border-t border-skyprime-200/70 grid grid-cols-3 gap-4 max-w-lg">
-              <div>
-                <p class="text-[11px] font-mono uppercase tracking-wider text-skyprime-600">Degree</p>
-                <p class="text-sm font-bold text-navysec-900 mt-0.5">Honours BCom BTM</p>
-              </div>
-              <div>
-                <p class="text-[11px] font-mono uppercase tracking-wider text-skyprime-600">Minor</p>
-                <p class="text-sm font-bold text-navysec-900 mt-0.5">Computer Science</p>
-              </div>
-              <div>
-                <p class="text-[11px] font-mono uppercase tracking-wider text-skyprime-600">Location</p>
-                <p class="text-sm font-bold text-navysec-900 mt-0.5">Ottawa, ON</p>
-              </div>
-            </div>
           </div>
 
-          <!-- Right Column: Framed Professional Headshot Placeholder with Live Preview Uploader -->
+          <!-- Right Column: High-Contrast Profile Card with Always-Visible Upload Headshot Photo Button -->
           <div class="lg:col-span-5 flex justify-center lg:justify-end">
-            <div class="relative w-full max-w-sm">
-              <!-- Soft Light-Blue Aura -->
-              <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-skyprime-200/60 via-skyprime-100/40 to-navysec-100/40 blur-lg"></div>
+            <div class="w-full max-w-sm rounded-2xl bg-white border-2 border-navysec-900/20 p-5 shadow-xl">
+              <!-- Portrait Frame (4:5 aspect ratio) -->
+              <div id="headshot-frame" class="aspect-[4/5] w-full rounded-xl bg-slatebase border-2 border-dashed border-navysec-900/35 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                <!-- Uploaded Image Preview -->
+                <img id="headshot-preview-img" src="" alt="Zachery Beecham Professional Headshot" class="hidden absolute inset-0 w-full h-full object-cover" />
 
-              <!-- Executive Portrait Card -->
-              <div class="relative rounded-2xl bg-white/95 backdrop-blur-sm border border-skyprime-200 p-5 shadow-xl shadow-navysec-900/5">
-                <!-- Portrait Frame (4:5 aspect ratio) -->
-                <div id="headshot-frame" class="aspect-[4/5] w-full rounded-xl bg-gradient-to-b from-skyprime-50 to-white border-2 border-dashed border-skyprime-300 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
-                  <!-- Uploaded Image Preview (Hidden until user selects a file) -->
-                  <img id="headshot-preview-img" src="" alt="Zachery Beecham Professional Headshot" class="hidden absolute inset-0 w-full h-full object-cover" />
-
-                  <!-- Default Placeholder Content -->
-                  <div id="headshot-placeholder-content" class="flex flex-col items-center">
-                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-skyprime-500 to-navysec-900 flex items-center justify-center mb-4 shadow-md">
-                      <span class="font-display text-2xl font-extrabold tracking-wider text-white">ZB</span>
-                    </div>
-                    <p class="font-display text-base font-bold text-navysec-900">Zachery Beecham</p>
-                    <span class="text-xs font-mono text-skyprime-700 mt-1.5 px-3 py-1 rounded-full bg-skyprime-100 border border-skyprime-200">
-                      Professional Headshot
-                    </span>
-                    <p class="text-xs text-navysec-800/65 mt-3 max-w-[210px] leading-relaxed">
-                      Add your portrait photo anytime or preview how it looks right now below.
-                    </p>
+                <!-- Default Monogram Placeholder -->
+                <div id="headshot-placeholder-content" class="flex flex-col items-center">
+                  <div class="w-24 h-24 rounded-full bg-gradient-to-br from-navysec-900 to-skyprime-600 flex items-center justify-center mb-4 shadow-md border-2 border-white">
+                    <span class="font-display text-2xl font-extrabold tracking-wider text-white">ZB</span>
                   </div>
+                  <p class="font-display text-base font-extrabold text-navysec-900">Zachery Beecham</p>
+                  <span class="text-xs font-mono font-semibold text-white mt-2 px-3 py-1 rounded-full bg-navysec-900">
+                    Professional Headshot
+                  </span>
+                  <p class="text-xs text-navysec-900/75 mt-3 max-w-[215px] leading-relaxed">
+                    Use the button below to preview your professional headshot photo anytime.
+                  </p>
                 </div>
+              </div>
 
-                <!-- Card Footer & Optional Client-Side Photo Preview Picker -->
-                <div class="mt-4 flex items-center justify-between gap-2 px-1">
-                  <div class="text-xs font-mono text-navysec-800/80">
-                    <span class="font-semibold text-navysec-900">uOttawa '28</span> • Finance &amp; Tech
-                  </div>
+              <!-- Always-Visible Upload Headshot Photo Button -->
+              <div class="mt-4 no-print">
+                <label for="headshot-upload"
+                       class="w-full cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-skyprime-600 hover:bg-navysec-900 text-white text-xs font-semibold shadow-sm transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  <span>Upload Headshot Photo</span>
+                  <input id="headshot-upload" type="file" accept="image/*" class="sr-only" />
+                </label>
+              </div>
 
-                  <label for="headshot-upload" class="no-print cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-skyprime-50 hover:bg-skyprime-100 border border-skyprime-200 text-xs font-mono font-medium text-skyprime-700 transition-colors">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                    Preview Photo
-                    <input id="headshot-upload" type="file" accept="image/*" class="sr-only" />
-                  </label>
+              <!-- Quick Credentials Footer -->
+              <div class="mt-4 pt-3.5 border-t border-slate-300 grid grid-cols-3 gap-2 text-center">
+                <div>
+                  <p class="text-[10px] font-mono uppercase text-skyprime-700 font-bold">Class</p>
+                  <p class="text-xs font-bold text-navysec-900">uOttawa '28</p>
+                </div>
+                <div class="border-x border-slate-300">
+                  <p class="text-[10px] font-mono uppercase text-skyprime-700 font-bold">Location</p>
+                  <p class="text-xs font-bold text-navysec-900">Ottawa, ON</p>
+                </div>
+                <div>
+                  <p class="text-[10px] font-mono uppercase text-skyprime-700 font-bold">Status</p>
+                  <p class="text-xs font-bold text-navysec-900">Summer '26</p>
                 </div>
               </div>
             </div>
@@ -353,213 +387,284 @@
       </div>
     </section>
 
-    <!-- ==================== 1. EDUCATION SECTION (FIRST AFTER HERO) ==================== -->
-    <section id="education" class="py-20 sm:py-24 bg-white border-b border-skyprime-100">
+    <!-- ==================== DARK NAVY EXECUTIVE FOCUS STRIP ==================== -->
+    <section aria-label="Executive Focus Pillars" class="bg-navysec-900 text-white py-12 border-b-4 border-skyprime-500">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-2xl bg-navysec-800 border border-skyprime-400/25 p-6">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-skyprime-400">01 / Financial Rigor</span>
+            <h2 class="font-display text-lg font-bold text-white mt-1.5">Quantitative &amp; Financial Modeling</h2>
+            <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+              Evaluating capital allocation, unit economics, and cash flow drivers to support strategic business decisions.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-navysec-800 border border-skyprime-400/25 p-6">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-skyprime-400">02 / Technical Edge</span>
+            <h2 class="font-display text-lg font-bold text-white mt-1.5">Python, Java, Excel &amp; Applied AI</h2>
+            <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+              Bridging commercial strategy with computer science and generative AI workflows to accelerate analytical output.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-navysec-800 border border-skyprime-400/25 p-6">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-skyprime-400">03 / Execution Discipline</span>
+            <h2 class="font-display text-lg font-bold text-white mt-1.5">Operational Grit &amp; Leadership</h2>
+            <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+              Proven work ethic across commercial client servicing, team coordination, and youth athletic leadership.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 1: EDUCATION ==================== -->
+    <section id="education" class="py-20 sm:py-24 bg-white border-b border-slate-300">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
         <div class="reveal mb-12">
-          <p class="text-xs font-mono font-semibold uppercase tracking-widest text-skyprime-600 mb-2">01 / Academic Foundation</p>
+          <p class="text-xs font-mono font-bold uppercase tracking-widest text-skyprime-600 mb-2">01 / Academic Foundation</p>
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navysec-900 tracking-tight">Education</h2>
-          <p class="text-navysec-800/75 mt-2 max-w-2xl">
-            Integrating commercial strategy and financial analysis with computer science fundamentals.
+          <p class="text-navysec-900/75 mt-2 max-w-2xl">
+            Integrating commercial finance and business technology management with computer science fundamentals.
           </p>
         </div>
 
-        <!-- Academic Cards -->
         <div class="space-y-6">
-
           <!-- University of Ottawa Card -->
-          <div class="reveal print-card rounded-2xl bg-white border border-skyprime-200 hover:border-skyprime-400 p-6 sm:p-8 shadow-sm hover:shadow-md transition-all">
+          <div class="reveal print-card rounded-2xl bg-white border border-slate-300 border-l-4 border-l-navysec-900 p-6 sm:p-8 shadow-sm">
             <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
               <div class="space-y-1.5">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-skyprime-50 border border-skyprime-200 text-skyprime-700 text-xs font-mono font-medium mb-1">
-                  University Degree
-                </div>
-                <h3 class="font-display text-xl sm:text-2xl font-bold text-navysec-900">University of Ottawa</h3>
-                <p class="text-base sm:text-lg font-semibold text-skyprime-600">
+                <span class="inline-block px-3 py-1 rounded-lg bg-skyprime-100 border border-skyprime-300 text-skyprime-700 text-xs font-mono font-bold">
+                  Undergraduate Honours Program
+                </span>
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-navysec-900 pt-1">University of Ottawa</h3>
+                <p class="text-base sm:text-lg font-bold text-skyprime-600">
                   Honours Bachelor of Commerce, Business Technology Management
                 </p>
-                <p class="text-sm font-medium text-navysec-800">
+                <p class="text-sm font-semibold text-navysec-900">
                   Planned Minor in Computer Science
                 </p>
               </div>
 
-              <div class="md:text-right shrink-0">
-                <span class="inline-block font-mono text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-xl bg-navysec-900 text-white">
+              <div class="shrink-0">
+                <span class="inline-block font-mono text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-navysec-900 text-white shadow-xs">
                   Fall 2024 – Expected Completion Winter 2028
                 </span>
               </div>
             </div>
 
-            <!-- Interactive Coursework / Focus Tags -->
-            <div class="mt-6 pt-5 border-t border-skyprime-100">
-              <p class="text-xs font-mono uppercase tracking-wider text-navysec-800/70 mb-3">Academic Focus &amp; Coursework Pillars</p>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                <div class="rounded-xl bg-ice-surface border border-skyprime-200/80 hover:border-skyprime-400 p-4 transition-colors">
+            <div class="mt-6 pt-5 border-t border-slate-200">
+              <p class="text-xs font-mono font-bold uppercase tracking-wider text-navysec-900/70 mb-3">Core Academic Pillars</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="rounded-xl bg-slatebase border border-slate-300 p-4">
                   <p class="text-sm font-bold text-navysec-900">Financial Decision-Making</p>
-                  <p class="text-xs text-navysec-800/75 mt-1 leading-relaxed">Capital allocation, cost-benefit analysis, and measurable operational deliverables.</p>
+                  <p class="text-xs text-navysec-900/80 mt-1 leading-relaxed">Capital efficiency, cost-benefit evaluation, and productivity deliverables.</p>
                 </div>
-                <div class="rounded-xl bg-ice-surface border border-skyprime-200/80 hover:border-skyprime-400 p-4 transition-colors">
-                  <p class="text-sm font-bold text-navysec-900">Business Analytics</p>
-                  <p class="text-xs text-navysec-800/75 mt-1 leading-relaxed">Quantitative modeling, structured problem-solving, and strategic insights.</p>
+                <div class="rounded-xl bg-slatebase border border-slate-300 p-4">
+                  <p class="text-sm font-bold text-navysec-900">Business Technology &amp; Analytics</p>
+                  <p class="text-xs text-navysec-900/80 mt-1 leading-relaxed">Data-driven systems analysis, structured modeling, and enterprise workflows.</p>
                 </div>
-                <div class="rounded-xl bg-ice-surface border border-skyprime-200/80 hover:border-skyprime-400 p-4 transition-colors">
-                  <p class="text-sm font-bold text-navysec-900">Computer Science &amp; AI Applications</p>
-                  <p class="text-xs text-navysec-800/75 mt-1 leading-relaxed">Algorithmic logic, software engineering, and practical AI integration in enterprise workflows.</p>
+                <div class="rounded-xl bg-slatebase border border-slate-300 p-4">
+                  <p class="text-sm font-bold text-navysec-900">Computer Science &amp; AI</p>
+                  <p class="text-xs text-navysec-900/80 mt-1 leading-relaxed">Object-oriented programming, algorithmic reasoning, and applied AI tools.</p>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Hillcrest High School Card -->
-          <div class="reveal print-card rounded-2xl bg-ice-surface/70 border border-skyprime-200/80 hover:border-skyprime-400 p-6 sm:p-7 transition-all">
+          <div class="reveal print-card rounded-2xl bg-slatebase border border-slate-300 border-l-4 border-l-skyprime-600 p-6 sm:p-7 shadow-xs">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div>
-                <h3 class="font-display text-lg sm:text-xl font-bold text-navysec-900">Hillcrest High School</h3>
-                <p class="text-sm sm:text-base text-navysec-800/85 mt-0.5">
+                <h3 class="font-display text-lg sm:text-xl font-extrabold text-navysec-900">Hillcrest High School</h3>
+                <p class="text-sm sm:text-base font-medium text-navysec-900/85 mt-0.5">
                   Ontario Secondary School Diploma (OSSD)
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-2.5">
-                <span class="font-mono text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-skyprime-100 border border-skyprime-300 text-skyprime-700">
+                <span class="font-mono text-xs font-bold px-3.5 py-1.5 rounded-xl bg-skyprime-600 text-white">
                   Honour Roll
                 </span>
-                <span class="font-mono text-xs font-medium px-3.5 py-1.5 rounded-xl bg-navysec-900 text-white">
+                <span class="font-mono text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-navysec-900 text-white">
                   Received Diploma in 2024
                 </span>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ==================== 2. FINANCIAL MODELS SECTION (POSITIONED DIRECTLY AHEAD OF SKILLS) ==================== -->
-    <section id="financial-models" class="py-20 sm:py-24 bg-ice-surface border-b border-skyprime-200/70">
+    <!-- ==================== SECTION 2: FINANCIAL MODELS (AHEAD OF SKILLS + LIVE SENSITIVITY SANDBOX) ==================== -->
+    <section id="financial-models" class="py-20 sm:py-24 bg-slatebase border-b border-slate-300">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
         <div class="reveal mb-12">
-          <p class="text-xs font-mono font-semibold uppercase tracking-widest text-skyprime-600 mb-2">02 / Quantitative Finance Initiative</p>
+          <p class="text-xs font-mono font-bold uppercase tracking-widest text-skyprime-600 mb-2">02 / Quantitative Finance Portfolio</p>
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navysec-900 tracking-tight">Financial Models</h2>
-          <p class="text-navysec-800/75 mt-2 max-w-2xl">
-            Applying structured valuation, forecasting, and scenario analysis to evaluate company performance and capital efficiency.
+          <p class="text-navysec-900/75 mt-2 max-w-2xl">
+            Structured corporate valuation and operating forecast architecture currently in development—plus an interactive DCF sensitivity sandbox.
           </p>
         </div>
 
-        <!-- Feature Card for Financial Model in Development -->
-        <div class="reveal print-card rounded-3xl bg-white border border-skyprime-200 shadow-xl shadow-skyprime-900/5 overflow-hidden">
+        <!-- Split Workbench Card: White/Light-Blue Left + Dark Navy Sandbox Right -->
+        <div class="reveal print-card rounded-3xl bg-white border-2 border-navysec-900/20 shadow-xl overflow-hidden">
           <div class="grid grid-cols-1 lg:grid-cols-12">
 
-            <!-- Left Column: Model Overview & Status -->
-            <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+            <!-- Left Column: Model Details & 3-Tab Architecture Switcher -->
+            <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between space-y-6 bg-white">
               <div class="space-y-4">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-skyprime-50 border border-skyprime-300 text-xs font-mono font-semibold text-skyprime-700">
-                  <span class="w-2 h-2 rounded-full bg-skyprime-500 animate-pulse"></span>
-                  In Progress — Full Model Coming Soon
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navysec-900 text-white text-xs font-mono font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-skyprime-400 animate-pulse"></span>
+                  In Development &bull; Will Be Published Upon Completion
                 </div>
 
-                <h3 class="font-display text-2xl sm:text-3xl font-bold text-navysec-900 leading-tight">
-                  Comprehensive Operating &amp; Valuation Model
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-navysec-900 leading-tight">
+                  Integrated Corporate Valuation &amp; Operating Model
                 </h3>
 
-                <p class="text-sm sm:text-base text-navysec-800/80 leading-relaxed">
-                  Currently developing a dynamic financial model connecting operational drivers to core financial statements and intrinsic valuation. Once finalized, the complete workbook and executive summary will be published directly to this section.
+                <p class="text-sm sm:text-base text-navysec-900/80 leading-relaxed">
+                  Currently building a comprehensive three-statement financial and valuation model designed to link operational revenue and margin drivers directly to unlevered free cash flow and intrinsic enterprise value. The complete Excel workbook and investment memo will be uploaded here once finalized.
                 </p>
               </div>
 
-              <!-- Key Specs -->
-              <div class="pt-5 border-t border-skyprime-100 grid grid-cols-2 gap-4">
-                <div class="p-3.5 rounded-xl bg-ice-surface border border-skyprime-200/70">
-                  <p class="text-[11px] font-mono uppercase text-skyprime-700">Primary Tools</p>
-                  <p class="text-sm font-bold text-navysec-900 mt-0.5">Microsoft Excel &amp; Python</p>
-                </div>
-                <div class="p-3.5 rounded-xl bg-ice-surface border border-skyprime-200/70">
-                  <p class="text-[11px] font-mono uppercase text-skyprime-700">Target Deliverable</p>
-                  <p class="text-sm font-bold text-navysec-900 mt-0.5">Dynamic .XLSX &amp; Memo</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Column: Interactive Model Architecture Switcher -->
-            <div class="lg:col-span-6 bg-navysec-900 text-white p-7 sm:p-10 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="text-xs font-mono uppercase tracking-wider text-skyprime-300">Interactive Methodology Preview</span>
-                  <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-navysec-800 text-skyprime-200 border border-skyprime-400/30">Architecture</span>
-                </div>
-
-                <!-- Interactive Tab Buttons -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-6" role="tablist" aria-label="Financial Model Architecture Tabs">
+              <!-- Always-Visible High-Contrast 3-Tab Switcher -->
+              <div class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="tablist" aria-label="Financial Model Architecture Tabs">
                   <button type="button" role="tab" aria-selected="true" data-model-tab="tab-1"
-                          class="model-tab-btn text-left px-3.5 py-2.5 rounded-xl bg-skyprime-500 text-white font-mono text-xs font-semibold transition-all shadow-sm">
-                    01. 3-Statement
+                          class="model-tab-btn text-left px-3.5 py-3 rounded-xl bg-skyprime-600 text-white font-mono text-xs font-bold shadow-sm transition-colors">
+                    01. 3-Statement Architecture
                   </button>
                   <button type="button" role="tab" aria-selected="false" data-model-tab="tab-2"
-                          class="model-tab-btn text-left px-3.5 py-2.5 rounded-xl bg-navysec-800 hover:bg-navysec-700 text-skyprime-200 font-mono text-xs font-medium transition-all">
-                    02. DCF &amp; Valuation
+                          class="model-tab-btn text-left px-3.5 py-3 rounded-xl bg-navysec-900 hover:bg-skyprime-600 text-white font-mono text-xs font-semibold transition-colors">
+                    02. DCF &amp; Valuation Engine
                   </button>
                   <button type="button" role="tab" aria-selected="false" data-model-tab="tab-3"
-                          class="model-tab-btn text-left px-3.5 py-2.5 rounded-xl bg-navysec-800 hover:bg-navysec-700 text-skyprime-200 font-mono text-xs font-medium transition-all">
-                    03. Sensitivity
+                          class="model-tab-btn text-left px-3.5 py-3 rounded-xl bg-navysec-900 hover:bg-skyprime-600 text-white font-mono text-xs font-semibold transition-colors">
+                    03. Sensitivity &amp; Scenarios
                   </button>
                 </div>
 
-                <!-- Tab Panels -->
-                <div class="rounded-2xl bg-navysec-950/70 border border-skyprime-400/20 p-5 sm:p-6 min-h-[210px]">
+                <!-- Tab Content Box -->
+                <div class="rounded-2xl bg-slatebase border border-slate-300 p-5 sm:p-6 min-h-[195px]">
                   <!-- Panel 1 -->
-                  <div id="tab-1" class="model-tab-panel space-y-3">
+                  <div id="tab-1" class="model-tab-panel space-y-2.5">
                     <div class="flex items-center justify-between">
-                      <h4 class="font-display text-base sm:text-lg font-bold text-white">01. Integrated 3-Statement Architecture</h4>
-                      <span class="text-[11px] font-mono text-skyprime-300">Module 01</span>
+                      <h4 class="font-display text-base sm:text-lg font-extrabold text-navysec-900">01. 3-Statement Architecture</h4>
+                      <span class="text-xs font-mono font-bold text-skyprime-700 bg-skyprime-100 px-2.5 py-0.5 rounded-md border border-skyprime-300">Core Statements</span>
                     </div>
-                    <p class="text-xs sm:text-sm text-skyprime-100/85 leading-relaxed">
-                      Linking historical performance with driver-based projections across the Income Statement, Balance Sheet, and Cash Flow Statement.
+                    <p class="text-xs sm:text-sm text-navysec-900/85 leading-relaxed">
+                      Dynamic integration of historical financials with driver-based multi-year forecasts across the Income Statement, Balance Sheet, and Cash Flow Statement.
                     </p>
-                    <ul class="space-y-2 pt-2 text-xs font-mono text-skyprime-200">
-                      <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-skyprime-400"></span>Revenue build-up &amp; unit economics drivers</li>
-                      <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-skyprime-400"></span>Working capital schedule &amp; CapEx depreciation</li>
-                      <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-skyprime-400"></span>Automated balance sheet integrity &amp; debt revolver checks</li>
+                    <ul class="space-y-1.5 pt-1 text-xs font-mono text-navysec-900">
+                      <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-skyprime-600"></span>Granular revenue build-up &amp; gross margin schedules</li>
+                      <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-skyprime-600"></span>Net Working Capital (NWC) &amp; CapEx / D&amp;A schedules</li>
+                      <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-skyprime-600"></span>Automated balance sheet check &amp; debt/cash sweep logic</li>
                     </ul>
                   </div>
 
                   <!-- Panel 2 -->
-                  <div id="tab-2" class="model-tab-panel hidden space-y-3">
+                  <div id="tab-2" class="model-tab-panel hidden space-y-2.5">
                     <div class="flex items-center justify-between">
-                      <h4 class="font-display text-base sm:text-lg font-bold text-white">02. DCF &amp; Intrinsic Valuation</h4>
-                      <span class="text-[11px] font-mono text-skyprime-300">Module 02</span>
+                      <h4 class="font-display text-base sm:text-lg font-extrabold text-navysec-900">02. DCF &amp; Valuation Engine</h4>
+                      <span class="text-xs font-mono font-bold text-skyprime-700 bg-skyprime-100 px-2.5 py-0.5 rounded-md border border-skyprime-300">Intrinsic Value</span>
                     </div>
-                    <p class="text-xs sm:text-sm text-skyprime-100/85 leading-relaxed">
-                      Deriving Unlevered Free Cash Flow (UFCF) and estimating enterprise value through Discounted Cash Flow methodology.
+                    <p class="text-xs sm:text-sm text-navysec-900/85 leading-relaxed">
+                      Calculating Unlevered Free Cash Flow (UFCF) and discounting projected cash flows to arrive at implied Enterprise and Equity Value.
                     </p>
-                    <ul class="space-y-2 pt-2 text-xs font-mono text-skyprime-200">
-                      <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-skyprime-400"></span>WACC calculation (CAPM cost of equity &amp; after-tax debt)</li>
-                      <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-skyprime-400"></span>Perpetuity growth &amp; exit multiple terminal value cross-check</li>
-                      <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-skyprime-400"></span>Implied equity value per share bridge</li>
+                    <ul class="space-y-1.5 pt-1 text-xs font-mono text-navysec-900">
+                      <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-skyprime-600"></span>CAPM-derived Cost of Equity &amp; WACC build-up</li>
+                      <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-skyprime-600"></span>Gordon Growth &amp; Exit EV/EBITDA terminal value cross-check</li>
+                      <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-skyprime-600"></span>Enterprise-to-Equity value bridge &amp; implied share price</li>
                     </ul>
                   </div>
 
                   <!-- Panel 3 -->
-                  <div id="tab-3" class="model-tab-panel hidden space-y-3">
+                  <div id="tab-3" class="model-tab-panel hidden space-y-2.5">
                     <div class="flex items-center justify-between">
-                      <h4 class="font-display text-base sm:text-lg font-bold text-white">03. Scenario &amp; Sensitivity Analysis</h4>
-                      <span class="text-[11px] font-mono text-skyprime-300">Module 03</span>
+                      <h4 class="font-display text-base sm:text-lg font-extrabold text-navysec-900">03. Sensitivity &amp; Scenarios</h4>
+                      <span class="text-xs font-mono font-bold text-skyprime-700 bg-skyprime-100 px-2.5 py-0.5 rounded-md border border-skyprime-300">Risk Analysis</span>
                     </div>
-                    <p class="text-xs sm:text-sm text-skyprime-100/85 leading-relaxed">
-                      Stress-testing key operational assumptions across Bear, Base, and Bull cases to quantify downside protection and upside potential.
+                    <p class="text-xs sm:text-sm text-navysec-900/85 leading-relaxed">
+                      Stress-testing key operating and discount rate assumptions across Bear, Base, and Bull cases to evaluate valuation dispersion.
                     </p>
-                    <ul class="space-y-2 pt-2 text-xs font-mono text-skyprime-200">
-                      <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-skyprime-400"></span>Dynamic Bear / Base / Bull scenario toggle</li>
-                      <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-skyprime-400"></span>Two-way WACC vs. Terminal Growth sensitivity tables</li>
-                      <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-skyprime-400"></span>Operating margin &amp; revenue growth impact matrix</li>
+                    <ul class="space-y-1.5 pt-1 text-xs font-mono text-navysec-900">
+                      <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-skyprime-600"></span>Interactive Bear / Base / Bull case switchboard</li>
+                      <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-skyprime-600"></span>Two-way WACC vs. Terminal Growth sensitivity matrix</li>
+                      <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-skyprime-600"></span>EBITDA margin &amp; revenue growth impact benchmarks</li>
                     </ul>
                   </div>
                 </div>
               </div>
+            </div>
 
-              <div class="mt-5 flex items-center justify-between text-xs font-mono text-skyprime-300/80">
-                <span>Status: Building &amp; Auditing Formulas</span>
-                <span class="text-skyprime-400">Workbook Upload Pending</span>
+            <!-- Right Column: Dark Navy Live Valuation Sensitivity Sandbox -->
+            <div class="lg:col-span-5 bg-navysec-900 text-white p-6 sm:p-9 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-navysec-700">
+              <div class="space-y-6">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-skyprime-400">Interactive Demo</span>
+                    <h4 class="font-display text-lg sm:text-xl font-extrabold text-white mt-0.5">Live Valuation Sensitivity Sandbox</h4>
+                  </div>
+                  <button id="reset-sandbox-btn" type="button"
+                          class="no-print px-3 py-1.5 rounded-lg bg-skyprime-600 hover:bg-skyprime-500 text-white text-xs font-mono font-semibold transition-colors">
+                    Reset
+                  </button>
+                </div>
+
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Adjust the discount rate (<strong class="text-white">WACC</strong>) and <strong class="text-white">Terminal Growth Rate</strong> below to observe how valuation multiples respond on an illustrative $25.0M Year-5 UFCF / $32.0M LTM EBITDA baseline.
+                </p>
+
+                <!-- Interactive Sliders -->
+                <div class="space-y-5 pt-1">
+                  <!-- WACC Slider -->
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                      <label for="wacc-slider" class="text-slate-200 font-semibold">WACC (Discount Rate)</label>
+                      <span id="wacc-display" class="px-2.5 py-0.5 rounded bg-navysec-800 border border-skyprime-400/40 text-skyprime-300 font-bold">9.5%</span>
+                    </div>
+                    <input id="wacc-slider" type="range" min="7.5" max="11.5" step="0.1" value="9.5" class="navy-slider" />
+                    <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                      <span>7.5%</span>
+                      <span>9.5% Base</span>
+                      <span>11.5%</span>
+                    </div>
+                  </div>
+
+                  <!-- Terminal Growth Slider -->
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                      <label for="tgr-slider" class="text-slate-200 font-semibold">Terminal Growth Rate</label>
+                      <span id="tgr-display" class="px-2.5 py-0.5 rounded bg-navysec-800 border border-skyprime-400/40 text-skyprime-300 font-bold">2.5%</span>
+                    </div>
+                    <input id="tgr-slider" type="range" min="1.5" max="3.5" step="0.1" value="2.5" class="navy-slider" />
+                    <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                      <span>1.5%</span>
+                      <span>2.5% Base</span>
+                      <span>3.5%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real-Time Valuation Output Panel -->
+              <div class="mt-7 rounded-2xl bg-navysec-950 border border-skyprime-400/35 p-5 space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <p class="text-[11px] font-mono uppercase text-slate-400">Implied Enterprise Value</p>
+                    <p id="ev-output" class="font-display text-2xl sm:text-3xl font-extrabold text-skyprime-400 mt-1">$318.4M</p>
+                  </div>
+                  <div>
+                    <p class="text-[11px] font-mono uppercase text-slate-400">Implied EV / EBITDA</p>
+                    <p id="multiple-output" class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">10.0x</p>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-navysec-800 flex items-center justify-between text-[11px] font-mono text-slate-300">
+                  <span>Spread (WACC &minus; g): <strong id="spread-output" class="text-skyprime-300">7.0%</strong></span>
+                  <span class="text-skyprime-400">Illustrative DCF Engine</span>
+                </div>
               </div>
             </div>
 
@@ -568,230 +673,274 @@
       </div>
     </section>
 
-    <!-- ==================== 3. SKILLS, COMPETENCIES & CERTIFICATIONS (POSITIONED AFTER FINANCIAL MODELS) ==================== -->
-    <section id="skills" class="py-20 sm:py-24 bg-white border-b border-skyprime-100">
+    <!-- ==================== SECTION 3: SKILLS, COMPETENCIES & CERTIFICATIONS ==================== -->
+    <section id="skills" class="py-20 sm:py-24 bg-white border-b border-slate-300">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header + Interactive Category Filter -->
-        <div class="reveal mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <!-- Section Header + Always-Visible Filter Buttons -->
+        <div class="reveal mb-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
           <div>
-            <p class="text-xs font-mono font-semibold uppercase tracking-widest text-skyprime-600 mb-2">03 / Capabilities &amp; Credentials</p>
+            <p class="text-xs font-mono font-bold uppercase tracking-widest text-skyprime-600 mb-2">03 / Capabilities &amp; Credentials</p>
             <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navysec-900 tracking-tight">Skills, Competencies &amp; Certifications</h2>
-            <p class="text-navysec-800/75 mt-2 max-w-2xl">
-              Filter by category or click any card to view how these technical and interpersonal strengths translate to finance and startup environments.
+            <p class="text-navysec-900/75 mt-2 max-w-2xl">
+              Filter by category or use the expand/collapse toggles on any card to inspect applied strengths.
             </p>
           </div>
 
-          <!-- Interactive Category Filter Pills -->
+          <!-- Always-Visible High-Contrast Filter Buttons -->
           <div class="no-print flex flex-wrap gap-2" role="group" aria-label="Filter Skills">
             <button type="button" data-skill-filter="all"
-                    class="skill-filter-btn px-3.5 py-2 rounded-xl bg-skyprime-500 text-white text-xs font-mono font-semibold shadow-sm transition-all">
+                    class="skill-filter-btn px-3.5 py-2 rounded-xl bg-skyprime-600 text-white text-xs font-mono font-bold shadow-xs transition-colors">
               All
             </button>
             <button type="button" data-skill-filter="technical"
-                    class="skill-filter-btn px-3.5 py-2 rounded-xl bg-skyprime-50 hover:bg-skyprime-100 text-navysec-900 border border-skyprime-200 text-xs font-mono font-medium transition-all">
-              Technical
+                    class="skill-filter-btn px-3.5 py-2 rounded-xl bg-navysec-900 hover:bg-skyprime-600 text-white text-xs font-mono font-semibold shadow-xs transition-colors">
+              Technical &amp; Modeling
             </button>
             <button type="button" data-skill-filter="competencies"
-                    class="skill-filter-btn px-3.5 py-2 rounded-xl bg-skyprime-50 hover:bg-skyprime-100 text-navysec-900 border border-skyprime-200 text-xs font-mono font-medium transition-all">
-              Competencies
+                    class="skill-filter-btn px-3.5 py-2 rounded-xl bg-navysec-900 hover:bg-skyprime-600 text-white text-xs font-mono font-semibold shadow-xs transition-colors">
+              Core Competencies
             </button>
             <button type="button" data-skill-filter="certifications"
-                    class="skill-filter-btn px-3.5 py-2 rounded-xl bg-skyprime-50 hover:bg-skyprime-100 text-navysec-900 border border-skyprime-200 text-xs font-mono font-medium transition-all">
+                    class="skill-filter-btn px-3.5 py-2 rounded-xl bg-navysec-900 hover:bg-skyprime-600 text-white text-xs font-mono font-semibold shadow-xs transition-colors">
               Certifications
             </button>
           </div>
         </div>
 
-        <!-- Primary Skill & Competency Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <!-- Skill & Competency Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-          <!-- Technical & Analytical Skills Card -->
-          <div data-skill-category="technical" class="reveal skill-item expand-card is-open print-card rounded-2xl bg-white border border-skyprime-200 hover:border-skyprime-400 shadow-sm transition-all overflow-hidden">
-            <button type="button" class="expand-trigger w-full text-left p-6 flex items-center justify-between gap-4 focus:outline-none">
-              <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-skyprime-50 border border-skyprime-200 flex items-center justify-center text-skyprime-600 shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-                  </svg>
-                </div>
+          <!-- Card 1: Python & Java Programming -->
+          <div data-skill-category="technical" class="reveal skill-item expand-card is-open print-card rounded-2xl bg-white border border-slate-300 border-t-4 border-t-skyprime-600 shadow-sm flex flex-col justify-between overflow-hidden">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
                 <div>
-                  <h3 class="font-display text-lg font-bold text-navysec-900">Technical &amp; Analytical Skills</h3>
-                  <p class="text-xs font-mono text-skyprime-600 mt-0.5">Python • Java • Excel &amp; Office • AI Tools</p>
+                  <span class="text-[11px] font-mono font-bold uppercase text-skyprime-600">Technical &amp; Modeling</span>
+                  <h3 class="font-display text-lg font-extrabold text-navysec-900 mt-1">Python &amp; Java Programming</h3>
                 </div>
+                <button type="button" aria-label="Toggle details"
+                        class="expand-trigger no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slatebase hover:bg-navysec-900 border border-slate-300 text-navysec-900 hover:text-white text-xs font-mono font-semibold transition-colors shrink-0">
+                  <span>Details</span>
+                  <svg class="expand-chevron w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
               </div>
-              <svg class="expand-chevron w-5 h-5 text-skyprime-600 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-md bg-navysec-900 text-white text-xs font-mono font-semibold">Python</span>
+                <span class="px-2.5 py-1 rounded-md bg-navysec-900 text-white text-xs font-mono font-semibold">Java</span>
+                <span class="px-2.5 py-1 rounded-md bg-skyprime-100 text-skyprime-700 border border-skyprime-300 text-xs font-mono font-semibold">Data Analysis</span>
+              </div>
+            </div>
             <div class="expand-content">
-              <div class="expand-inner px-6 pb-6 pt-1 space-y-4 border-t border-skyprime-100">
-                <div class="flex flex-wrap gap-2 pt-3">
-                  <span class="px-3 py-1 rounded-lg bg-skyprime-50 border border-skyprime-200 text-xs font-mono font-medium text-navysec-900">Python</span>
-                  <span class="px-3 py-1 rounded-lg bg-skyprime-50 border border-skyprime-200 text-xs font-mono font-medium text-navysec-900">Java</span>
-                  <span class="px-3 py-1 rounded-lg bg-skyprime-50 border border-skyprime-200 text-xs font-mono font-medium text-navysec-900">Microsoft Excel &amp; Office Suite</span>
-                  <span class="px-3 py-1 rounded-lg bg-skyprime-50 border border-skyprime-200 text-xs font-mono font-medium text-navysec-900">Analytical Decision-Making</span>
-                  <span class="px-3 py-1 rounded-lg bg-skyprime-50 border border-skyprime-200 text-xs font-mono font-medium text-navysec-900">AI Communication Tools</span>
-                </div>
-                <p class="text-sm text-navysec-800/80 leading-relaxed">
-                  <strong class="text-navysec-900">Practical Edge:</strong> Combining Microsoft Excel modeling with Python and Java programming to automate data analysis, structure quantitative models, and deliver clear executive insights.
+              <div class="expand-inner px-6 pb-6">
+                <p class="text-sm text-navysec-900/80 pt-3 border-t border-slate-200 leading-relaxed">
+                  Proficient in Python and Java for structured problem-solving, quantitative data processing, and building clean analytical logic.
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Core Competencies Card -->
-          <div data-skill-category="competencies" class="reveal skill-item expand-card is-open print-card rounded-2xl bg-white border border-skyprime-200 hover:border-skyprime-400 shadow-sm transition-all overflow-hidden">
-            <button type="button" class="expand-trigger w-full text-left p-6 flex items-center justify-between gap-4 focus:outline-none">
-              <div class="flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-xl bg-skyprime-50 border border-skyprime-200 flex items-center justify-center text-skyprime-600 shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                  </svg>
-                </div>
+          <!-- Card 2: Microsoft Excel & Office Suite -->
+          <div data-skill-category="technical" class="reveal skill-item expand-card is-open print-card rounded-2xl bg-white border border-slate-300 border-t-4 border-t-skyprime-600 shadow-sm flex flex-col justify-between overflow-hidden">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
                 <div>
-                  <h3 class="font-display text-lg font-bold text-navysec-900">Core Competencies</h3>
-                  <p class="text-xs font-mono text-skyprime-600 mt-0.5">Execution • Communication • Adaptability</p>
+                  <span class="text-[11px] font-mono font-bold uppercase text-skyprime-600">Technical &amp; Modeling</span>
+                  <h3 class="font-display text-lg font-extrabold text-navysec-900 mt-1">Microsoft Excel &amp; Office Suite</h3>
                 </div>
+                <button type="button" aria-label="Toggle details"
+                        class="expand-trigger no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slatebase hover:bg-navysec-900 border border-slate-300 text-navysec-900 hover:text-white text-xs font-mono font-semibold transition-colors shrink-0">
+                  <span>Details</span>
+                  <svg class="expand-chevron w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
               </div>
-              <svg class="expand-chevron w-5 h-5 text-skyprime-600 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-md bg-navysec-900 text-white text-xs font-mono font-semibold">Microsoft Excel</span>
+                <span class="px-2.5 py-1 rounded-md bg-navysec-900 text-white text-xs font-mono font-semibold">PowerPoint &amp; Word</span>
+                <span class="px-2.5 py-1 rounded-md bg-skyprime-100 text-skyprime-700 border border-skyprime-300 text-xs font-mono font-semibold">Financial Modeling</span>
+              </div>
+            </div>
             <div class="expand-content">
-              <div class="expand-inner px-6 pb-6 pt-1 space-y-4 border-t border-skyprime-100">
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 text-sm text-navysec-900 font-medium">
-                  <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-skyprime-500"></span>Invested in Continuous Learning</li>
-                  <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-skyprime-500"></span>Effective Team Communication</li>
-                  <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-skyprime-500"></span>Highly Motivated</li>
-                  <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-skyprime-500"></span>Adaptable in Dynamic Environments</li>
-                  <li class="flex items-center gap-2 sm:col-span-2"><span class="w-2 h-2 rounded-full bg-skyprime-500"></span>Rapid Skill Acquisition</li>
-                </ul>
-                <p class="text-sm text-navysec-800/80 leading-relaxed">
-                  <strong class="text-navysec-900">Team Value:</strong> Thrives in high-accountability environments where learning complex workflows quickly and communicating cleanly across stakeholders directly drives results.
+              <div class="expand-inner px-6 pb-6">
+                <p class="text-sm text-navysec-900/80 pt-3 border-t border-slate-200 leading-relaxed">
+                  Strong command of Microsoft products to build dynamic spreadsheets, organize financial schedules, and prepare executive-ready presentations.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: AI & Analytical Decision-Making -->
+          <div data-skill-category="certifications" class="reveal skill-item expand-card is-open print-card rounded-2xl bg-white border border-slate-300 border-t-4 border-t-navysec-900 shadow-sm flex flex-col justify-between overflow-hidden">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-mono font-bold uppercase text-skyprime-600">Certification &amp; AI</span>
+                  <h3 class="font-display text-lg font-extrabold text-navysec-900 mt-1">AI &amp; Analytical Decision-Making</h3>
+                </div>
+                <button type="button" aria-label="Toggle details"
+                        class="expand-trigger no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slatebase hover:bg-navysec-900 border border-slate-300 text-navysec-900 hover:text-white text-xs font-mono font-semibold transition-colors shrink-0">
+                  <span>Details</span>
+                  <svg class="expand-chevron w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="mt-3">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-skyprime-600 text-white text-xs font-mono font-semibold">
+                  Certified: Amplify Your Communication Skills with Generative AI
+                </span>
+              </div>
+            </div>
+            <div class="expand-content">
+              <div class="expand-inner px-6 pb-6">
+                <p class="text-sm text-navysec-900/80 pt-3 border-t border-slate-200 leading-relaxed">
+                  Applies Generative AI workflows to sharpen analytical synthesis, accelerate research, and communicate financial insights clearly.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Adaptability & Fast Execution -->
+          <div data-skill-category="competencies" class="reveal skill-item expand-card is-open print-card rounded-2xl bg-white border border-slate-300 border-t-4 border-t-skyprime-600 shadow-sm flex flex-col justify-between overflow-hidden">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-mono font-bold uppercase text-skyprime-600">Core Competency</span>
+                  <h3 class="font-display text-lg font-extrabold text-navysec-900 mt-1">Adaptability &amp; Fast Execution</h3>
+                </div>
+                <button type="button" aria-label="Toggle details"
+                        class="expand-trigger no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slatebase hover:bg-navysec-900 border border-slate-300 text-navysec-900 hover:text-white text-xs font-mono font-semibold transition-colors shrink-0">
+                  <span>Details</span>
+                  <svg class="expand-chevron w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-md bg-slatebase border border-slate-300 text-navysec-900 text-xs font-mono font-semibold">Quick Learner</span>
+                <span class="px-2.5 py-1 rounded-md bg-slatebase border border-slate-300 text-navysec-900 text-xs font-mono font-semibold">Highly Motivated</span>
+              </div>
+            </div>
+            <div class="expand-content">
+              <div class="expand-inner px-6 pb-6">
+                <p class="text-sm text-navysec-900/80 pt-3 border-t border-slate-200 leading-relaxed">
+                  Invested in continuous learning and developing new technical skills quickly in fast-paced, high-accountability environments.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5: Team Communication & Leadership -->
+          <div data-skill-category="competencies" class="reveal skill-item expand-card is-open print-card rounded-2xl bg-white border border-slate-300 border-t-4 border-t-skyprime-600 shadow-sm flex flex-col justify-between overflow-hidden">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-mono font-bold uppercase text-skyprime-600">Core Competency</span>
+                  <h3 class="font-display text-lg font-extrabold text-navysec-900 mt-1">Team Communication &amp; Leadership</h3>
+                </div>
+                <button type="button" aria-label="Toggle details"
+                        class="expand-trigger no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slatebase hover:bg-navysec-900 border border-slate-300 text-navysec-900 hover:text-white text-xs font-mono font-semibold transition-colors shrink-0">
+                  <span>Details</span>
+                  <svg class="expand-chevron w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-md bg-slatebase border border-slate-300 text-navysec-900 text-xs font-mono font-semibold">Cross-Team Coordination</span>
+                <span class="px-2.5 py-1 rounded-md bg-slatebase border border-slate-300 text-navysec-900 text-xs font-mono font-semibold">Client Relations</span>
+              </div>
+            </div>
+            <div class="expand-content">
+              <div class="expand-inner px-6 pb-6">
+                <p class="text-sm text-navysec-900/80 pt-3 border-t border-slate-200 leading-relaxed">
+                  Effective communicator in collaborative team settings, aligning stakeholders and executing schedules reliably.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: Safety & Compliance Certifications -->
+          <div data-skill-category="certifications" class="reveal skill-item expand-card is-open print-card rounded-2xl bg-white border border-slate-300 border-t-4 border-t-navysec-900 shadow-sm flex flex-col justify-between overflow-hidden">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-mono font-bold uppercase text-skyprime-600">Certifications</span>
+                  <h3 class="font-display text-lg font-extrabold text-navysec-900 mt-1">Safety &amp; Compliance Credentials</h3>
+                </div>
+                <button type="button" aria-label="Toggle details"
+                        class="expand-trigger no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slatebase hover:bg-navysec-900 border border-slate-300 text-navysec-900 hover:text-white text-xs font-mono font-semibold transition-colors shrink-0">
+                  <span>Details</span>
+                  <svg class="expand-chevron w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-md bg-navysec-900 text-white text-xs font-mono font-semibold">Level C First Aid, CPR &amp; AED</span>
+                <span class="px-2.5 py-1 rounded-md bg-skyprime-600 text-white text-xs font-mono font-semibold">Safeguard Certified</span>
+              </div>
+            </div>
+            <div class="expand-content">
+              <div class="expand-inner px-6 pb-6">
+                <p class="text-sm text-navysec-900/80 pt-3 border-t border-slate-200 leading-relaxed">
+                  Certified in Level C First Aid, CPR, AED, and Safeguard operational risk protocols—demonstrating composure and accountability under pressure.
                 </p>
               </div>
             </div>
           </div>
 
         </div>
-
-        <!-- Certifications Grid -->
-        <div data-skill-category="certifications" class="reveal skill-item">
-          <h3 class="text-xs font-mono font-semibold uppercase tracking-widest text-navysec-800/75 mb-4">Certifications</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-
-            <!-- Certification 1 -->
-            <div class="expand-card print-card rounded-2xl bg-ice-surface/80 border border-skyprime-200 hover:border-skyprime-400 transition-all overflow-hidden">
-              <button type="button" class="expand-trigger w-full text-left p-5 flex items-start justify-between gap-3 focus:outline-none">
-                <div>
-                  <span class="inline-block text-[11px] font-mono font-semibold text-skyprime-600 mb-1">AI &amp; Strategy</span>
-                  <h4 class="font-display text-sm font-bold text-navysec-900 leading-snug">Amplify Your Communication Skills with Generative AI</h4>
-                </div>
-                <svg class="expand-chevron w-4 h-4 text-skyprime-600 transition-transform duration-300 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
-              </button>
-              <div class="expand-content">
-                <div class="expand-inner px-5 pb-5 border-t border-skyprime-200/60">
-                  <p class="text-xs text-navysec-800/80 pt-3 leading-relaxed">
-                    Applies structured Generative AI workflows to elevate business communication, synthesis, and analytical reporting.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Certification 2 -->
-            <div class="expand-card print-card rounded-2xl bg-ice-surface/80 border border-skyprime-200 hover:border-skyprime-400 transition-all overflow-hidden">
-              <button type="button" class="expand-trigger w-full text-left p-5 flex items-start justify-between gap-3 focus:outline-none">
-                <div>
-                  <span class="inline-block text-[11px] font-mono font-semibold text-skyprime-600 mb-1">Safety &amp; Composure</span>
-                  <h4 class="font-display text-sm font-bold text-navysec-900 leading-snug">Level C First Aid, CPR, and AED Certified</h4>
-                </div>
-                <svg class="expand-chevron w-4 h-4 text-skyprime-600 transition-transform duration-300 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
-              </button>
-              <div class="expand-content">
-                <div class="expand-inner px-5 pb-5 border-t border-skyprime-200/60">
-                  <p class="text-xs text-navysec-800/80 pt-3 leading-relaxed">
-                    Certified emergency response readiness, reflecting calm judgment and accountability in high-responsibility settings.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Certification 3 -->
-            <div class="expand-card print-card rounded-2xl bg-ice-surface/80 border border-skyprime-200 hover:border-skyprime-400 transition-all overflow-hidden">
-              <button type="button" class="expand-trigger w-full text-left p-5 flex items-start justify-between gap-3 focus:outline-none">
-                <div>
-                  <span class="inline-block text-[11px] font-mono font-semibold text-skyprime-600 mb-1">Risk &amp; Operations</span>
-                  <h4 class="font-display text-sm font-bold text-navysec-900 leading-snug">Safeguard Certification</h4>
-                </div>
-                <svg class="expand-chevron w-4 h-4 text-skyprime-600 transition-transform duration-300 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                </svg>
-              </button>
-              <div class="expand-content">
-                <div class="expand-inner px-5 pb-5 border-t border-skyprime-200/60">
-                  <p class="text-xs text-navysec-800/80 pt-3 leading-relaxed">
-                    Trained in operational safety standards, risk prevention, and structured team protocols.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
       </div>
     </section>
 
-    <!-- ==================== 4. PROFESSIONAL EXPERIENCE (VERTICAL SCROLL-PROGRESS TIMELINE) ==================== -->
-    <section id="experience" class="py-20 sm:py-24 bg-ice-surface border-b border-skyprime-200/70">
+    <!-- ==================== SECTION 4: PROFESSIONAL EXPERIENCE ==================== -->
+    <section id="experience" class="py-20 sm:py-24 bg-slatebase border-b border-slate-300">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
         <div class="reveal mb-12">
-          <p class="text-xs font-mono font-semibold uppercase tracking-widest text-skyprime-600 mb-2">04 / Operational Track Record</p>
+          <p class="text-xs font-mono font-bold uppercase tracking-widest text-skyprime-600 mb-2">04 / Operational Track Record</p>
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navysec-900 tracking-tight">Professional Experience</h2>
-          <p class="text-navysec-800/75 mt-2 max-w-2xl">
-            Proven reliability, client service execution, and operational scheduling discipline.
+          <p class="text-navysec-900/75 mt-2 max-w-2xl">
+            Demonstrated reliability, client-facing execution, and operational scheduling discipline.
           </p>
         </div>
 
-        <!-- Interactive Vertical Timeline -->
+        <!-- Vertical Timeline -->
         <div id="experience-timeline" class="relative ml-3 sm:ml-4 pl-7 sm:pl-10 space-y-8">
-          <!-- Static Base Track -->
-          <div class="absolute left-0 top-2 bottom-2 w-[2px] bg-skyprime-200 rounded-full"></div>
-          <!-- Scroll-Animated Light-Blue Progress Line -->
-          <div id="timeline-fill" class="absolute left-0 top-2 w-[2px] bg-skyprime-500 rounded-full transition-all duration-150" style="height: 0%;"></div>
+          <div class="absolute left-0 top-2 bottom-2 w-[3px] bg-slate-300 rounded-full"></div>
+          <div id="timeline-fill" class="absolute left-0 top-2 w-[3px] bg-skyprime-600 rounded-full transition-all duration-150" style="height: 0%;"></div>
 
           <!-- Role 1: Parliament Cleaning | Puddle Pools -->
           <div class="reveal relative">
-            <span class="absolute -left-[35px] sm:-left-[47px] top-6 w-4 h-4 rounded-full bg-white border-[3px] border-skyprime-500 shadow-sm"></span>
+            <span class="absolute -left-[35px] sm:-left-[47px] top-6 w-4 h-4 rounded-full bg-skyprime-600 border-[3px] border-white shadow-sm"></span>
 
-            <div class="print-card rounded-2xl bg-white border border-skyprime-200 hover:border-skyprime-400 p-6 sm:p-8 shadow-sm transition-all">
+            <div class="print-card rounded-2xl bg-white border border-slate-300 border-l-4 border-l-navysec-900 p-6 sm:p-8 shadow-sm">
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                 <div>
-                  <h3 class="font-display text-xl font-bold text-navysec-900">Parliament Cleaning | Puddle Pools</h3>
-                  <p class="text-base font-semibold text-skyprime-600 mt-0.5">Carpet Cleaner and Pool Servicing</p>
+                  <h3 class="font-display text-xl font-extrabold text-navysec-900">Parliament Cleaning | Puddle Pools</h3>
+                  <p class="text-base font-bold text-skyprime-600 mt-0.5">Carpet Cleaner and Pool Servicing</p>
                 </div>
-                <span class="self-start font-mono text-xs font-medium px-3.5 py-1.5 rounded-xl bg-navysec-900 text-white shrink-0">
+                <span class="self-start font-mono text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-navysec-900 text-white shrink-0">
                   Apr 2025 – Sep 2025
                 </span>
               </div>
 
-              <ul class="space-y-2.5 text-sm sm:text-base text-navysec-800/85">
+              <ul class="space-y-2.5 text-sm sm:text-base text-navysec-900/85">
                 <li class="flex items-start gap-3">
-                  <span class="w-2 h-2 rounded-full bg-skyprime-500 mt-2 shrink-0"></span>
-                  <span>Cleaned and removed stained carpet for commercial clients with attention to quality standards.</span>
+                  <span class="w-2 h-2 rounded-full bg-skyprime-600 mt-2 shrink-0"></span>
+                  <span>Cleaned and removed stained carpet for commercial clients with strict attention to quality standards.</span>
                 </li>
                 <li class="flex items-start gap-3">
-                  <span class="w-2 h-2 rounded-full bg-skyprime-500 mt-2 shrink-0"></span>
+                  <span class="w-2 h-2 rounded-full bg-skyprime-600 mt-2 shrink-0"></span>
                   <span>Performed maintenance and constructed pools for commercial clients and homeowners.</span>
                 </li>
                 <li class="flex items-start gap-3">
-                  <span class="w-2 h-2 rounded-full bg-skyprime-500 mt-2 shrink-0"></span>
-                  <span>Utilized specialized equipment while developing strong operational scheduling and logistics awareness.</span>
+                  <span class="w-2 h-2 rounded-full bg-skyprime-600 mt-2 shrink-0"></span>
+                  <span>Utilized specialized equipment while developing strong scheduling and operational logistics skills.</span>
                 </li>
               </ul>
             </div>
@@ -799,247 +948,199 @@
 
           <!-- Role 2: City of Ottawa -->
           <div class="reveal relative">
-            <span class="absolute -left-[35px] sm:-left-[47px] top-6 w-4 h-4 rounded-full bg-white border-[3px] border-skyprime-400 shadow-sm"></span>
+            <span class="absolute -left-[35px] sm:-left-[47px] top-6 w-4 h-4 rounded-full bg-navysec-900 border-[3px] border-white shadow-sm"></span>
 
-            <div class="print-card rounded-2xl bg-white border border-skyprime-200 hover:border-skyprime-400 p-6 sm:p-8 shadow-sm transition-all">
+            <div class="print-card rounded-2xl bg-white border border-slate-300 border-l-4 border-l-skyprime-600 p-6 sm:p-8 shadow-sm">
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                 <div>
-                  <h3 class="font-display text-xl font-bold text-navysec-900">City of Ottawa</h3>
-                  <p class="text-base font-semibold text-skyprime-600 mt-0.5">Camp Counselor</p>
+                  <h3 class="font-display text-xl font-extrabold text-navysec-900">City of Ottawa</h3>
+                  <p class="text-base font-bold text-skyprime-600 mt-0.5">Camp Counselor</p>
                 </div>
-                <span class="self-start font-mono text-xs font-medium px-3.5 py-1.5 rounded-xl bg-navysec-900 text-white shrink-0">
+                <span class="self-start font-mono text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-navysec-900 text-white shrink-0">
                   Jun 2024 – Aug 2024
                 </span>
               </div>
 
-              <ul class="space-y-2.5 text-sm sm:text-base text-navysec-800/85">
+              <ul class="space-y-2.5 text-sm sm:text-base text-navysec-900/85">
                 <li class="flex items-start gap-3">
-                  <span class="w-2 h-2 rounded-full bg-skyprime-500 mt-2 shrink-0"></span>
+                  <span class="w-2 h-2 rounded-full bg-skyprime-600 mt-2 shrink-0"></span>
                   <span>Planned, scheduled, and guided structured youth activities.</span>
                 </li>
                 <li class="flex items-start gap-3">
-                  <span class="w-2 h-2 rounded-full bg-skyprime-500 mt-2 shrink-0"></span>
-                  <span>Coordinated closely with colleagues to ensure the safety and well-being of children.</span>
+                  <span class="w-2 h-2 rounded-full bg-skyprime-600 mt-2 shrink-0"></span>
+                  <span>Coordinated closely with colleagues to ensure child safety.</span>
                 </li>
                 <li class="flex items-start gap-3">
-                  <span class="w-2 h-2 rounded-full bg-skyprime-500 mt-2 shrink-0"></span>
-                  <span>Applied certified first aid training in active environments.</span>
+                  <span class="w-2 h-2 rounded-full bg-skyprime-600 mt-2 shrink-0"></span>
+                  <span>Administered certified first aid when required.</span>
                 </li>
               </ul>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ==================== 5. LEADERSHIP, VOLUNTEERING & INTERESTS ==================== -->
-    <section id="leadership" class="py-20 sm:py-24 bg-white border-b border-skyprime-100">
+    <!-- ==================== SECTION 5: VOLUNTEERING & BEYOND THE RESUME ==================== -->
+    <section id="leadership" class="py-20 sm:py-24 bg-white border-b border-slate-300">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
         <div class="reveal mb-12">
-          <p class="text-xs font-mono font-semibold uppercase tracking-widest text-skyprime-600 mb-2">05 / Community &amp; Culture Fit</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navysec-900 tracking-tight">Leadership, Volunteering &amp; Interests</h2>
+          <p class="text-xs font-mono font-bold uppercase tracking-widest text-skyprime-600 mb-2">05 / Community &amp; Culture Fit</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navysec-900 tracking-tight">Volunteering &amp; Beyond the Resume</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-          <!-- Left Column: Volunteering & Leadership -->
-          <div class="reveal print-card rounded-2xl bg-white border border-skyprime-200 p-6 sm:p-8 shadow-sm">
-            <h3 class="font-display text-lg font-bold text-navysec-900 mb-5 flex items-center gap-2.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-skyprime-500"></span>
+          <!-- Left Column: Volunteering Cards -->
+          <div class="reveal print-card rounded-2xl bg-white border border-slate-300 p-6 sm:p-8 shadow-sm">
+            <h3 class="font-display text-lg font-extrabold text-navysec-900 mb-5 flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-full bg-navysec-900"></span>
               Volunteering &amp; Leadership
             </h3>
             <div class="space-y-3.5">
-              <div class="p-4 rounded-xl bg-ice-surface border border-skyprime-200/80 flex items-center justify-between gap-4">
+              <div class="p-4 rounded-xl bg-slatebase border border-slate-300 border-l-4 border-l-navysec-900 flex items-center justify-between gap-4">
                 <div>
                   <p class="font-bold text-navysec-900 text-sm sm:text-base">Amped Hockey Camp Counselor</p>
-                  <p class="text-xs text-navysec-800/75 mt-0.5">Youth coaching, team leadership, and athletic mentorship</p>
+                  <p class="text-xs text-navysec-900/75 mt-0.5">Youth hockey coaching, teamwork, and on-ice mentorship</p>
                 </div>
-                <span class="text-xs font-mono font-semibold text-skyprime-700 bg-white px-2.5 py-1 rounded-lg border border-skyprime-200 shrink-0">Leadership</span>
+                <span class="text-xs font-mono font-bold text-white bg-navysec-900 px-2.5 py-1 rounded-lg shrink-0">Leadership</span>
               </div>
 
-              <div class="p-4 rounded-xl bg-ice-surface border border-skyprime-200/80 flex items-center justify-between gap-4">
+              <div class="p-4 rounded-xl bg-slatebase border border-slate-300 border-l-4 border-l-skyprime-600 flex items-center justify-between gap-4">
                 <div>
-                  <p class="font-bold text-navysec-900 text-sm sm:text-base">CN Cycle for CHEO – Route Assistant</p>
-                  <p class="text-xs text-navysec-800/75 mt-0.5">Community fundraising logistics &amp; rider support</p>
+                  <p class="font-bold text-navysec-900 text-sm sm:text-base">CN Cycle for CHEO &mdash; Route Assistant</p>
+                  <p class="text-xs text-navysec-900/75 mt-0.5">Community fundraising event logistics &amp; cyclist safety support</p>
                 </div>
-                <span class="text-xs font-mono font-semibold text-skyprime-700 bg-white px-2.5 py-1 rounded-lg border border-skyprime-200 shrink-0">Community</span>
+                <span class="text-xs font-mono font-bold text-white bg-skyprime-600 px-2.5 py-1 rounded-lg shrink-0">Community</span>
               </div>
 
-              <div class="p-4 rounded-xl bg-ice-surface border border-skyprime-200/80 flex items-center justify-between gap-4">
+              <div class="p-4 rounded-xl bg-slatebase border border-slate-300 border-l-4 border-l-navysec-900 flex items-center justify-between gap-4">
                 <div>
-                  <p class="font-bold text-navysec-900 text-sm sm:text-base">Link Leadership – Leader</p>
-                  <p class="text-xs text-navysec-800/75 mt-0.5">Student mentorship and peer onboarding leadership</p>
+                  <p class="font-bold text-navysec-900 text-sm sm:text-base">Link Leadership &mdash; Leader</p>
+                  <p class="text-xs text-navysec-900/75 mt-0.5">Peer leadership, student guidance, and school community engagement</p>
                 </div>
-                <span class="text-xs font-mono font-semibold text-skyprime-700 bg-white px-2.5 py-1 rounded-lg border border-skyprime-200 shrink-0">Mentorship</span>
+                <span class="text-xs font-mono font-bold text-white bg-navysec-900 px-2.5 py-1 rounded-lg shrink-0">Mentorship</span>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Personal Interests & Culture Fit -->
-          <div class="reveal print-card rounded-2xl bg-white border border-skyprime-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <!-- Right Column: Personal Interests Grid -->
+          <div class="reveal print-card rounded-2xl bg-white border border-slate-300 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
             <div>
-              <h3 class="font-display text-lg font-bold text-navysec-900 mb-5 flex items-center gap-2.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-skyprime-500"></span>
-                Personal Interests &amp; Culture Fit
+              <h3 class="font-display text-lg font-extrabold text-navysec-900 mb-5 flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-skyprime-600"></span>
+                Personal Interests &amp; Hobbies
               </h3>
-              <p class="text-sm text-navysec-800/80 mb-6 leading-relaxed">
-                Beyond academics and financial modeling, I bring competitive energy, personal market curiosity, and disciplined habits to every team.
+              <p class="text-sm text-navysec-900/80 mb-6 leading-relaxed">
+                Outside of academics and financial modeling, I stay sharp through market research, competitive sports, and disciplined routines.
               </p>
 
-              <!-- Interactive Hover Badges -->
-              <div class="flex flex-wrap gap-3">
-                <span class="px-4 py-2.5 rounded-xl bg-skyprime-50 border border-skyprime-200 hover:bg-skyprime-500 hover:text-white hover:border-skyprime-500 text-sm font-semibold text-navysec-900 transition-all cursor-default shadow-2xs">
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div class="px-4 py-3 rounded-xl bg-navysec-900 text-white font-semibold text-xs sm:text-sm text-center shadow-xs">
                   Personal Finance
-                </span>
-                <span class="px-4 py-2.5 rounded-xl bg-skyprime-50 border border-skyprime-200 hover:bg-skyprime-500 hover:text-white hover:border-skyprime-500 text-sm font-semibold text-navysec-900 transition-all cursor-default shadow-2xs">
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-skyprime-600 text-white font-semibold text-xs sm:text-sm text-center shadow-xs">
                   Hockey
-                </span>
-                <span class="px-4 py-2.5 rounded-xl bg-skyprime-50 border border-skyprime-200 hover:bg-skyprime-500 hover:text-white hover:border-skyprime-500 text-sm font-semibold text-navysec-900 transition-all cursor-default shadow-2xs">
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-navysec-900 text-white font-semibold text-xs sm:text-sm text-center shadow-xs">
                   Golfing
-                </span>
-                <span class="px-4 py-2.5 rounded-xl bg-skyprime-50 border border-skyprime-200 hover:bg-skyprime-500 hover:text-white hover:border-skyprime-500 text-sm font-semibold text-navysec-900 transition-all cursor-default shadow-2xs">
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-skyprime-600 text-white font-semibold text-xs sm:text-sm text-center shadow-xs">
                   Fitness &amp; Health
-                </span>
-                <span class="px-4 py-2.5 rounded-xl bg-skyprime-50 border border-skyprime-200 hover:bg-skyprime-500 hover:text-white hover:border-skyprime-500 text-sm font-semibold text-navysec-900 transition-all cursor-default shadow-2xs">
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-navysec-900 text-white font-semibold text-xs sm:text-sm text-center shadow-xs">
                   Cooking
-                </span>
-                <span class="px-4 py-2.5 rounded-xl bg-skyprime-50 border border-skyprime-200 hover:bg-skyprime-500 hover:text-white hover:border-skyprime-500 text-sm font-semibold text-navysec-900 transition-all cursor-default shadow-2xs">
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-skyprime-600 text-white font-semibold text-xs sm:text-sm text-center shadow-xs">
                   Fantasy Sports
-                </span>
+                </div>
               </div>
             </div>
 
-            <div class="mt-8 pt-5 border-t border-skyprime-100 text-xs font-mono text-navysec-800/70">
-              Always happy to talk markets, startups, hockey, or golf.
+            <div class="mt-8 pt-4 border-t border-slate-200 text-xs font-mono font-semibold text-navysec-900/75">
+              Always open to discussing markets, startups, hockey, or golf.
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ==================== 6. CONTACT & FOOTER (SECONDARY DARK-NAVY CONTRAST) ==================== -->
-    <section id="contact" class="py-20 sm:py-24 bg-navysec-900 text-white">
+    <!-- ==================== CONTACT & FOOTER (RICH DARK NAVY #0B1F3A, NO PHONE NUMBER) ==================== -->
+    <section id="contact" class="py-20 sm:py-24 bg-navysec-900 text-white border-t-4 border-skyprime-500">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header -->
-        <div class="reveal mb-12">
-          <p class="text-xs font-mono font-semibold uppercase tracking-widest text-skyprime-400 mb-2">06 / Get in Touch</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Contact</h2>
-          <p class="text-skyprime-100/80 mt-2 max-w-2xl">
-            Looking to connect regarding summer opportunities in investment banking, corporate finance, or tech startup strategy? Reach out directly below.
+        <div class="reveal max-w-3xl">
+          <p class="text-xs font-mono font-bold uppercase tracking-widest text-skyprime-400 mb-2">06 / Direct Contact</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Let's Connect</h2>
+          <p class="text-slate-200 mt-3 text-base leading-relaxed">
+            Interested in discussing summer opportunities in investment banking, corporate finance, or tech startup strategy? Reach out directly via email or LinkedIn below.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-          <!-- Left Column: Public Contact Details ONLY (Email, LinkedIn, Location — NO PHONE NUMBER) -->
-          <div class="reveal lg:col-span-5 space-y-4">
-            <!-- Email Card -->
-            <div class="rounded-2xl bg-navysec-800/85 border border-skyprime-400/25 p-5">
-              <p class="text-xs font-mono uppercase tracking-wider text-skyprime-300 mb-2">Email</p>
-              <div class="flex items-center justify-between gap-3">
-                <a href="mailto:zachbeecham1@gmail.com" class="text-sm sm:text-base font-semibold text-white hover:text-skyprime-300 transition-colors break-all">
-                  zachbeecham1@gmail.com
-                </a>
-                <button type="button" data-copy-email
-                        class="no-print shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-skyprime-500 hover:bg-skyprime-400 text-white text-xs font-mono font-semibold transition-colors">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                  </svg>
-                  <span class="copy-btn-text">Copy</span>
-                </button>
-              </div>
+        <!-- Direct High-Contrast Contact Cards (Email & LinkedIn ONLY — No Phone Number) -->
+        <div class="reveal mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Email Card -->
+          <div class="rounded-2xl bg-navysec-800 border border-skyprime-400/35 p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <div>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-skyprime-400">Direct Email</span>
+              <p class="font-display text-xl sm:text-2xl font-extrabold text-white mt-1.5 break-all">
+                zachbeecham1@gmail.com
+              </p>
+              <p class="text-xs text-slate-300 mt-1">Ottawa, ON, Canada</p>
             </div>
 
-            <!-- LinkedIn Card -->
-            <div class="rounded-2xl bg-navysec-800/85 border border-skyprime-400/25 p-5">
-              <p class="text-xs font-mono uppercase tracking-wider text-skyprime-300 mb-2">LinkedIn</p>
-              <a href="https://www.linkedin.com/in/zachbeecham/" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-white hover:text-skyprime-300 transition-colors">
-                linkedin.com/in/zachbeecham
-                <svg class="w-4 h-4 text-skyprime-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            <div class="no-print flex flex-wrap items-center gap-3">
+              <a href="mailto:zachbeecham1@gmail.com"
+                 class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-skyprime-600 hover:bg-skyprime-500 text-white text-xs font-semibold shadow-sm transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                 </svg>
+                <span>Email Zachery</span>
+              </a>
+
+              <button type="button" data-copy-email
+                      class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-skyprime-100 text-navysec-900 text-xs font-bold shadow-sm transition-colors">
+                <svg class="w-4 h-4 text-skyprime-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span class="copy-btn-text">Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- LinkedIn Card -->
+          <div class="rounded-2xl bg-navysec-800 border border-skyprime-400/35 p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <div>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-skyprime-400">Professional Network</span>
+              <p class="font-display text-xl sm:text-2xl font-extrabold text-white mt-1.5">
+                linkedin.com/in/zachbeecham
+              </p>
+              <p class="text-xs text-slate-300 mt-1">Connect for updates on financial models &amp; experience</p>
+            </div>
+
+            <div class="no-print">
+              <a href="https://www.linkedin.com/in/zachbeecham/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-skyprime-600 hover:bg-skyprime-500 text-white text-xs font-semibold shadow-sm transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                <span>Open LinkedIn Profile</span>
               </a>
             </div>
-
-            <!-- Location Card -->
-            <div class="rounded-2xl bg-navysec-800/85 border border-skyprime-400/25 p-5">
-              <p class="text-xs font-mono uppercase tracking-wider text-skyprime-300 mb-2">Location</p>
-              <p class="text-sm sm:text-base font-semibold text-white">Ottawa, ON, Canada</p>
-            </div>
           </div>
-
-          <!-- Right Column: Crisp White Contact Form Card -->
-          <div id="contact-form-container" class="reveal lg:col-span-7 rounded-2xl bg-white text-navysec-900 p-6 sm:p-8 shadow-xl">
-            <form id="contact-form" class="space-y-5" novalidate>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label for="contact-name" class="block text-xs font-mono font-semibold uppercase tracking-wider text-navysec-800 mb-2">Name</label>
-                  <input id="contact-name" name="name" type="text" required placeholder="Alex Morgan"
-                         class="w-full px-4 py-3 rounded-xl bg-ice-surface border border-skyprime-200 text-navysec-900 placeholder-navysec-800/40 text-sm focus:outline-none focus:border-skyprime-500 transition-colors" />
-                </div>
-                <div>
-                  <label for="contact-email" class="block text-xs font-mono font-semibold uppercase tracking-wider text-navysec-800 mb-2">Email</label>
-                  <input id="contact-email" name="email" type="email" required placeholder="alex@firm.com"
-                         class="w-full px-4 py-3 rounded-xl bg-ice-surface border border-skyprime-200 text-navysec-900 placeholder-navysec-800/40 text-sm focus:outline-none focus:border-skyprime-500 transition-colors" />
-                </div>
-              </div>
-
-              <div>
-                <label for="contact-message" class="block text-xs font-mono font-semibold uppercase tracking-wider text-navysec-800 mb-2">Message</label>
-                <textarea id="contact-message" name="message" rows="4" required placeholder="Hi Zachery, let's connect regarding summer opportunities..."
-                          class="w-full px-4 py-3 rounded-xl bg-ice-surface border border-skyprime-200 text-navysec-900 placeholder-navysec-800/40 text-sm focus:outline-none focus:border-skyprime-500 transition-colors resize-none"></textarea>
-              </div>
-
-              <!-- Inline Validation Error -->
-              <p id="form-error" class="hidden text-xs font-mono text-red-600"></p>
-
-              <button type="submit"
-                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-skyprime-500 hover:bg-skyprime-600 text-white font-semibold text-sm transition-all shadow-lg shadow-skyprime-500/25">
-                Send Message
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
-                </svg>
-              </button>
-            </form>
-
-            <!-- Confirmation Message -->
-            <div id="form-success" class="hidden py-8 text-center space-y-4">
-              <div class="w-12 h-12 rounded-full bg-skyprime-100 border border-skyprime-300 flex items-center justify-center mx-auto text-skyprime-600">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="font-display text-lg font-bold text-navysec-900">Message Sent</h3>
-                <p class="text-sm text-navysec-800/80 mt-1 max-w-md mx-auto">
-                  Thank you for reaching out. I will review your message and respond promptly.
-                </p>
-              </div>
-              <button id="reset-form-btn" type="button"
-                      class="inline-flex items-center px-4 py-2 rounded-xl bg-skyprime-50 hover:bg-skyprime-100 border border-skyprime-200 text-xs font-mono font-semibold text-skyprime-700 transition-colors">
-                Send Another Message
-              </button>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Secondary Dark-Navy Footer -->
-  <footer class="bg-navysec-950 border-t border-skyprime-400/15 py-8 text-skyprime-200/75">
+  <!-- Footer -->
+  <footer class="bg-navysec-950 border-t border-navysec-800 py-8 text-slate-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
       <p>&copy; <span id="current-year"></span> Zachery Beecham. All rights reserved.</p>
       <div class="flex items-center gap-6">
-        <a href="mailto:zachbeecham1@gmail.com" class="hover:text-white transition-colors">zachbeecham1@gmail.com</a>
-        <a href="https://www.linkedin.com/in/zachbeecham/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
-        <a href="#top" class="text-skyprime-400 hover:text-white transition-colors">Top &uarr;</a>
+        <a href="mailto:zachbeecham1@gmail.com" class="hover:text-skyprime-400 transition-colors">zachbeecham1@gmail.com</a>
+        <a href="https://www.linkedin.com/in/zachbeecham/" target="_blank" rel="noopener noreferrer" class="hover:text-skyprime-400 transition-colors">LinkedIn</a>
+        <a href="#top" class="text-skyprime-400 hover:text-white font-bold transition-colors">Back to Top &uarr;</a>
       </div>
     </div>
   </footer>
@@ -1075,7 +1176,7 @@
         });
       }
 
-      // ==================== 2. SCROLL PROGRESS, ACTIVE NAV & TIMELINE FILL ====================
+      // ==================== 2. SCROLL PROGRESS, SCROLL-SPY & TIMELINE FILL ====================
       const progressBar = document.getElementById('scroll-progress');
       const navLinks = document.querySelectorAll('.nav-link');
       const sections = Array.from(document.querySelectorAll('section[id]'));
@@ -1090,7 +1191,7 @@
           progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
         }
 
-        // Active Nav Link
+        // Scroll-Spy Active Nav Highlighting
         let currentSectionId = '';
         sections.forEach((section) => {
           const sectionTop = section.offsetTop - 135;
@@ -1116,7 +1217,7 @@
       window.addEventListener('scroll', handleScroll, { passive: true });
       handleScroll();
 
-      // ==================== 3. SCROLL REVEAL (INTERSECTION OBSERVER) ====================
+      // ==================== 3. SCROLL REVEAL (INTERSECTION OBSERVER + SAFE FALLBACK) ====================
       const revealEls = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
@@ -1128,14 +1229,18 @@
               }
             });
           },
-          { threshold: 0.1, rootMargin: '0px 0px -25px 0px' }
+          { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
         );
         revealEls.forEach((el) => observer.observe(el));
+        // Safety fallback so elements never stay hidden
+        setTimeout(() => {
+          revealEls.forEach((el) => el.classList.add('visible'));
+        }, 1200);
       } else {
         revealEls.forEach((el) => el.classList.add('visible'));
       }
 
-      // ==================== 4. HEADSHOT CLIENT-SIDE PREVIEW UPLOADER ====================
+      // ==================== 4. HEADSHOT PREVIEW UPLOADER ====================
       const headshotInput = document.getElementById('headshot-upload');
       const headshotImg = document.getElementById('headshot-preview-img');
       const headshotPlaceholder = document.getElementById('headshot-placeholder-content');
@@ -1159,7 +1264,7 @@
         });
       }
 
-      // ==================== 5. FINANCIAL MODEL ARCHITECTURE TABS ====================
+      // ==================== 5. FINANCIAL MODEL 3-TAB ARCHITECTURE SWITCHER ====================
       const modelTabBtns = document.querySelectorAll('.model-tab-btn');
       const modelTabPanels = document.querySelectorAll('.model-tab-panel');
 
@@ -1171,11 +1276,11 @@
             const isSelected = b === btn;
             b.setAttribute('aria-selected', String(isSelected));
             if (isSelected) {
-              b.classList.remove('bg-navysec-800', 'hover:bg-navysec-700', 'text-skyprime-200', 'font-medium');
-              b.classList.add('bg-skyprime-500', 'text-white', 'font-semibold', 'shadow-sm');
+              b.classList.remove('bg-navysec-900', 'font-semibold');
+              b.classList.add('bg-skyprime-600', 'font-bold');
             } else {
-              b.classList.remove('bg-skyprime-500', 'text-white', 'font-semibold', 'shadow-sm');
-              b.classList.add('bg-navysec-800', 'hover:bg-navysec-700', 'text-skyprime-200', 'font-medium');
+              b.classList.remove('bg-skyprime-600', 'font-bold');
+              b.classList.add('bg-navysec-900', 'font-semibold');
             }
           });
 
@@ -1185,7 +1290,58 @@
         });
       });
 
-      // ==================== 6. EXPANDABLE SKILL & CERT CARDS + CATEGORY FILTER ====================
+      // ==================== 6. LIVE VALUATION SENSITIVITY SANDBOX ====================
+      const waccSlider = document.getElementById('wacc-slider');
+      const tgrSlider = document.getElementById('tgr-slider');
+      const waccDisplay = document.getElementById('wacc-display');
+      const tgrDisplay = document.getElementById('tgr-display');
+      const evOutput = document.getElementById('ev-output');
+      const multipleOutput = document.getElementById('multiple-output');
+      const spreadOutput = document.getElementById('spread-output');
+      const resetSandboxBtn = document.getElementById('reset-sandbox-btn');
+
+      function updateValuationSandbox() {
+        if (!waccSlider || !tgrSlider) return;
+        const wacc = parseFloat(waccSlider.value) / 100;
+        const g = parseFloat(tgrSlider.value) / 100;
+
+        // Illustrative 5-year UFCF stream ($M) + LTM EBITDA ($32.0M)
+        const ufcfs = [18.5, 20.2, 22.0, 23.6, 25.0];
+        const ltmEbitda = 32.0;
+
+        let pvCashFlows = 0;
+        for (let t = 0; t < ufcfs.length; t++) {
+          pvCashFlows += ufcfs[t] / Math.pow(1 + wacc, t + 1);
+        }
+
+        const terminalValue = (ufcfs[4] * (1 + g)) / (wacc - g);
+        const pvTerminalValue = terminalValue / Math.pow(1 + wacc, 5);
+        const enterpriseValue = pvCashFlows + pvTerminalValue;
+        const evMultiple = enterpriseValue / ltmEbitda;
+        const spread = (wacc - g) * 100;
+
+        if (waccDisplay) waccDisplay.textContent = `${(wacc * 100).toFixed(1)}%`;
+        if (tgrDisplay) tgrDisplay.textContent = `${(g * 100).toFixed(1)}%`;
+        if (evOutput) evOutput.textContent = `$${enterpriseValue.toFixed(1)}M`;
+        if (multipleOutput) multipleOutput.textContent = `${evMultiple.toFixed(1)}x`;
+        if (spreadOutput) spreadOutput.textContent = `${spread.toFixed(1)}%`;
+      }
+
+      if (waccSlider && tgrSlider) {
+        waccSlider.addEventListener('input', updateValuationSandbox);
+        tgrSlider.addEventListener('input', updateValuationSandbox);
+        updateValuationSandbox();
+      }
+
+      if (resetSandboxBtn && waccSlider && tgrSlider) {
+        resetSandboxBtn.addEventListener('click', () => {
+          waccSlider.value = '9.5';
+          tgrSlider.value = '2.5';
+          updateValuationSandbox();
+        });
+      }
+
+      // ==================== 7. SKILLS FILTER & EXPAND/COLLAPSE TOGGLES ====================
       document.querySelectorAll('.expand-card').forEach((card) => {
         const trigger = card.querySelector('.expand-trigger');
         if (trigger) {
@@ -1205,11 +1361,11 @@
           filterBtns.forEach((b) => {
             const active = b === btn;
             if (active) {
-              b.classList.remove('bg-skyprime-50', 'hover:bg-skyprime-100', 'text-navysec-900', 'border', 'border-skyprime-200', 'font-medium');
-              b.classList.add('bg-skyprime-500', 'text-white', 'font-semibold', 'shadow-sm');
+              b.classList.remove('bg-navysec-900', 'font-semibold');
+              b.classList.add('bg-skyprime-600', 'font-bold');
             } else {
-              b.classList.remove('bg-skyprime-500', 'text-white', 'font-semibold', 'shadow-sm');
-              b.classList.add('bg-skyprime-50', 'hover:bg-skyprime-100', 'text-navysec-900', 'border', 'border-skyprime-200', 'font-medium');
+              b.classList.remove('bg-skyprime-600', 'font-bold');
+              b.classList.add('bg-navysec-900', 'font-semibold');
             }
           });
 
@@ -1221,16 +1377,16 @@
         });
       });
 
-      // ==================== 7. COPY EMAIL TO CLIPBOARD + TOAST ====================
+      // ==================== 8. COPY EMAIL TO CLIPBOARD + TOAST ====================
       const toastEl = document.getElementById('toast-notification');
       let toastTimer = null;
 
       function showToast() {
         if (!toastEl) return;
-        toastEl.classList.remove('translate-y-20', 'opacity-0');
+        toastEl.classList.remove('translate-y-24', 'opacity-0');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
-          toastEl.classList.add('translate-y-20', 'opacity-0');
+          toastEl.classList.add('translate-y-24', 'opacity-0');
         }, 2500);
       }
 
@@ -1263,140 +1419,215 @@
         });
       });
 
-      // ==================== 8. CONTACT FORM VALIDATION ====================
-      const contactForm = document.getElementById('contact-form');
-      const formError = document.getElementById('form-error');
-      const formSuccess = document.getElementById('form-success');
-      const resetFormBtn = document.getElementById('reset-form-btn');
-
-      if (contactForm && formSuccess) {
-        contactForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = document.getElementById('contact-name').value.trim();
-          const email = document.getElementById('contact-email').value.trim();
-          const message = document.getElementById('contact-message').value.trim();
-
-          if (!name || !email || !message) {
-            formError.textContent = 'Please complete all fields before sending.';
-            formError.classList.remove('hidden');
-            return;
-          }
-
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            formError.textContent = 'Please enter a valid email address.';
-            formError.classList.remove('hidden');
-            return;
-          }
-
-          formError.classList.add('hidden');
-          contactForm.classList.add('hidden');
-          formSuccess.classList.remove('hidden');
-        });
-
-        if (resetFormBtn) {
-          resetFormBtn.addEventListener('click', () => {
-            contactForm.reset();
-            formSuccess.classList.add('hidden');
-            contactForm.classList.remove('hidden');
-          });
-        }
-      }
-
-      // ==================== 9. FLOWING CAPITAL-FLOW WAVE & AMBIENT ORB CANVAS (NO GRIDS) ====================
+      // ==================== 9. HERO INTERACTIVE WAVE CANVAS (SLOW IDLE, HIGH CURSOR TOUCH RESPONSE) ====================
       const canvas = document.getElementById('hero-canvas');
-      if (canvas) {
+      const heroSection = document.getElementById('hero-section');
+
+      if (canvas && heroSection) {
         const ctx = canvas.getContext('2d');
         let width = 0;
         let height = 0;
-        let time = 0;
-        const pointer = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 };
+        let phaseTime = 0;
 
-        // Soft floating light-blue and secondary dark-navy ambient orbs
-        const orbs = [
-          { xRatio: 0.18, yRatio: 0.28, r: 170, color: 'rgba(56, 189, 248, 0.14)', speed: 0.7, phase: 0 },
-          { xRatio: 0.78, yRatio: 0.24, r: 210, color: 'rgba(14, 165, 233, 0.11)', speed: 0.5, phase: 1.8 },
-          { xRatio: 0.65, yRatio: 0.76, r: 190, color: 'rgba(15, 41, 66, 0.06)', speed: 0.6, phase: 3.4 },
-          { xRatio: 0.30, yRatio: 0.78, r: 150, color: 'rgba(186, 230, 253, 0.28)', speed: 0.8, phase: 4.9 }
-        ];
+        // Pointer state with velocity & smooth damping
+        const pointer = {
+          active: false,
+          x: -9999,
+          y: -9999,
+          prevX: -9999,
+          prevY: -9999,
+          vx: 0,
+          vy: 0,
+          speed: 0,
+          touchEnergy: 0
+        };
 
-        // Multi-layered flowing Bézier wave ribbons
+        // 5 Layered Smooth Bézier Wave Ribbons (Vibrant Light Blue + Dark Navy)
         const ribbons = [
-          { baseY: 0.32, amp: 34, freq: 0.0022, speed: 0.012, phase: 0.0, fill: 'rgba(186, 230, 253, 0.22)', stroke: 'rgba(14, 165, 233, 0.22)' },
-          { baseY: 0.48, amp: 42, freq: 0.0018, speed: 0.009, phase: 1.4, fill: 'rgba(224, 242, 254, 0.32)', stroke: 'rgba(56, 189, 248, 0.28)' },
-          { baseY: 0.64, amp: 30, freq: 0.0025, speed: 0.015, phase: 2.7, fill: 'rgba(14, 165, 233, 0.07)', stroke: 'rgba(15, 41, 66, 0.11)' },
-          { baseY: 0.78, amp: 26, freq: 0.0020, speed: 0.010, phase: 4.1, fill: 'rgba(240, 249, 255, 0.45)', stroke: 'rgba(14, 165, 233, 0.16)' }
+          {
+            baseY: 0.28,
+            idleAmp: 11,
+            freq: 0.0021,
+            idleSpeed: 0.0026,
+            phase: 0.2,
+            stroke: 'rgba(11, 31, 58, 0.22)',
+            activeStroke: 'rgba(11, 31, 58, 0.58)',
+            fill: 'rgba(186, 230, 253, 0.14)',
+            lineWidth: 1.5
+          },
+          {
+            baseY: 0.42,
+            idleAmp: 13,
+            freq: 0.0018,
+            idleSpeed: 0.0030,
+            phase: 1.4,
+            stroke: 'rgba(2, 132, 199, 0.28)',
+            activeStroke: 'rgba(2, 132, 199, 0.75)',
+            fill: 'rgba(224, 242, 254, 0.22)',
+            lineWidth: 1.75
+          },
+          {
+            baseY: 0.56,
+            idleAmp: 12,
+            freq: 0.0024,
+            idleSpeed: 0.0024,
+            phase: 2.7,
+            stroke: 'rgba(14, 165, 233, 0.32)',
+            activeStroke: 'rgba(14, 165, 233, 0.85)',
+            fill: 'rgba(56, 189, 248, 0.10)',
+            lineWidth: 2.0
+          },
+          {
+            baseY: 0.70,
+            idleAmp: 10,
+            freq: 0.0020,
+            idleSpeed: 0.0028,
+            phase: 3.9,
+            stroke: 'rgba(11, 31, 58, 0.26)',
+            activeStroke: 'rgba(11, 31, 58, 0.68)',
+            fill: 'rgba(186, 230, 253, 0.18)',
+            lineWidth: 1.75
+          },
+          {
+            baseY: 0.83,
+            idleAmp: 12,
+            freq: 0.0017,
+            idleSpeed: 0.0022,
+            phase: 5.1,
+            stroke: 'rgba(56, 189, 248, 0.34)',
+            activeStroke: 'rgba(2, 132, 199, 0.85)',
+            fill: 'rgba(240, 249, 255, 0.35)',
+            lineWidth: 1.5
+          }
         ];
 
         function resizeCanvas() {
-          const parent = canvas.parentElement;
-          width = canvas.width = parent.offsetWidth;
-          height = canvas.height = parent.offsetHeight;
+          width = canvas.width = heroSection.offsetWidth;
+          height = canvas.height = heroSection.offsetHeight;
+        }
+
+        function updatePointerCoords(clientX, clientY) {
+          const rect = heroSection.getBoundingClientRect();
+          const inside =
+            clientX >= rect.left &&
+            clientX <= rect.right &&
+            clientY >= rect.top &&
+            clientY <= rect.bottom;
+
+          if (!inside) {
+            pointer.active = false;
+            return;
+          }
+
+          const nx = clientX - rect.left;
+          const ny = clientY - rect.top;
+
+          if (!pointer.active) {
+            pointer.prevX = nx;
+            pointer.prevY = ny;
+          }
+
+          pointer.vx = nx - pointer.prevX;
+          pointer.vy = ny - pointer.prevY;
+          pointer.prevX = pointer.x = nx;
+          pointer.prevY = pointer.y = ny;
+          pointer.active = true;
+
+          const instantSpeed = Math.min(48, Math.hypot(pointer.vx, pointer.vy));
+          pointer.speed = Math.max(pointer.speed, instantSpeed);
+          pointer.touchEnergy = 1.0;
         }
 
         window.addEventListener('mousemove', (e) => {
-          const rect = canvas.getBoundingClientRect();
-          if (rect.width > 0 && rect.height > 0) {
-            pointer.targetX = (e.clientX - rect.left) / rect.width;
-            pointer.targetY = (e.clientY - rect.top) / rect.height;
+          updatePointerCoords(e.clientX, e.clientY);
+        }, { passive: true });
+
+        heroSection.addEventListener('mouseleave', () => {
+          pointer.active = false;
+        });
+
+        heroSection.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches[0]) {
+            updatePointerCoords(e.touches[0].clientX, e.touches[0].clientY);
           }
         }, { passive: true });
 
+        heroSection.addEventListener('touchend', () => {
+          pointer.active = false;
+        });
+
         window.addEventListener('resize', resizeCanvas);
 
-        function renderHeroWaves() {
-          time += 1;
-          // Smooth cursor interpolation
-          pointer.x += (pointer.targetX - pointer.x) * 0.05;
-          pointer.y += (pointer.targetY - pointer.y) * 0.05;
+        function renderWaves() {
+          // Very slow, calm idle drift (~0.0026 rad/frame)
+          phaseTime += 1;
 
-          const scrollParallax = window.scrollY * 0.15;
+          // Smoothly damp velocity & touch energy back to serene idle state
+          pointer.speed *= 0.91;
+          pointer.vx *= 0.88;
+          pointer.vy *= 0.88;
+          if (!pointer.active) {
+            pointer.touchEnergy *= 0.94;
+          } else {
+            pointer.touchEnergy = Math.max(0.45, pointer.touchEnergy * 0.97);
+          }
 
           ctx.clearRect(0, 0, width, height);
 
-          // 1. Draw Ambient Orbs
-          orbs.forEach((orb) => {
-            const floatX = Math.sin(time * 0.01 * orb.speed + orb.phase) * 28;
-            const floatY = Math.cos(time * 0.012 * orb.speed + orb.phase) * 22;
-            const cursorShiftX = (pointer.x - 0.5) * 45;
-            const cursorShiftY = (pointer.y - 0.5) * 35;
-
-            const cx = width * orb.xRatio + floatX + cursorShiftX;
-            const cy = height * orb.yRatio + floatY + cursorShiftY - scrollParallax * 0.4;
-
-            const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, orb.r);
-            grad.addColorStop(0, orb.color);
-            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(cx, cy, orb.r, 0, Math.PI * 2);
-            ctx.fill();
-          });
-
-          // 2. Draw Smooth Flowing Bézier Wave Ribbons
-          const step = Math.max(24, Math.floor(width / 28));
-          const mousePxX = pointer.x * width;
-          const mousePxY = pointer.y * height;
+          const step = Math.max(20, Math.floor(width / 36));
+          const interactionRadius = 240;
 
           ribbons.forEach((ribbon, idx) => {
             const points = [];
-            const baseHeight = height * ribbon.baseY - scrollParallax * (0.12 + idx * 0.04);
+            const baseHeight = height * ribbon.baseY;
+            let closestDist = Infinity;
+            let crestPoint = null;
 
             for (let x = -step; x <= width + step; x += step) {
-              const wave1 = Math.sin(x * ribbon.freq + time * ribbon.speed + ribbon.phase) * ribbon.amp;
-              const wave2 = Math.cos(x * ribbon.freq * 0.55 - time * ribbon.speed * 0.7 + ribbon.phase) * (ribbon.amp * 0.45);
+              // Calm, non-distracting idle wave motion
+              const idleWave =
+                Math.sin(x * ribbon.freq + phaseTime * ribbon.idleSpeed + ribbon.phase) * ribbon.idleAmp +
+                Math.cos(x * ribbon.freq * 0.6 - phaseTime * ribbon.idleSpeed * 0.7 + ribbon.phase) * (ribbon.idleAmp * 0.35);
 
-              // Gentle cursor deflection near pointer
-              const dx = x - mousePxX;
-              const dy = baseHeight - mousePxY;
-              const dist = Math.sqrt(dx * dx + dy * dy);
-              const influence = Math.max(0, 1 - dist / 260);
-              const deflection = influence * influence * ((pointer.y - 0.5) * 55 + 18);
+              let interactiveDeflection = 0;
 
-              points.push({ x, y: baseHeight + wave1 + wave2 + deflection });
+              if (pointer.touchEnergy > 0.01) {
+                const dx = x - pointer.x;
+                const dy = baseHeight - pointer.y;
+                const dist = Math.hypot(dx, dy);
+
+                if (dist < closestDist) {
+                  closestDist = dist;
+                }
+
+                if (dist < interactionRadius) {
+                  // Smooth bell-curve falloff within ~240px radius
+                  const falloff = Math.pow(1 - dist / interactionRadius, 2);
+
+                  // Directional push/pull based on cursor position & vertical velocity
+                  const pushDirection = dy >= 0 ? 1 : -1;
+                  const baseBend = pushDirection * 52 * falloff * pointer.touchEnergy;
+                  const velocityPush = pointer.vy * 1.45 * falloff;
+
+                  // Lively trailing ripples proportional to cursor movement speed
+                  const rippleFreq = 0.032;
+                  const ripplePhase = dist * rippleFreq - phaseTime * 0.14 - idx * 0.6;
+                  const trailingRipple =
+                    Math.sin(ripplePhase) * (14 + pointer.speed * 1.15) * falloff * pointer.touchEnergy;
+
+                  interactiveDeflection = baseBend + velocityPush + trailingRipple;
+                }
+              }
+
+              const pt = { x, y: baseHeight + idleWave + interactiveDeflection };
+              points.push(pt);
+
+              if (pointer.touchEnergy > 0.05 && Math.abs(x - pointer.x) <= step * 0.75) {
+                crestPoint = pt;
+              }
             }
 
-            // Fill ribbon softly down to bottom of canvas
+            // Soft translucent fill below ribbon
             ctx.beginPath();
             ctx.moveTo(points[0].x, points[0].y);
             for (let i = 0; i < points.length - 1; i++) {
@@ -1406,13 +1637,18 @@
             }
             const last = points[points.length - 1];
             ctx.lineTo(last.x, last.y);
-            ctx.lineTo(width + step, height + 50);
-            ctx.lineTo(-step, height + 50);
+            ctx.lineTo(width + step, height + 40);
+            ctx.lineTo(-step, height + 40);
             ctx.closePath();
             ctx.fillStyle = ribbon.fill;
             ctx.fill();
 
-            // Draw crisp top contour curve
+            // Smooth Bézier top contour curve (increases vibrancy when touched)
+            const proximityBoost =
+              pointer.touchEnergy > 0.02 && closestDist < interactionRadius
+                ? (1 - closestDist / interactionRadius) * pointer.touchEnergy
+                : 0;
+
             ctx.beginPath();
             ctx.moveTo(points[0].x, points[0].y);
             for (let i = 0; i < points.length - 1; i++) {
@@ -1420,17 +1656,38 @@
               const midY = (points[i].y + points[i + 1].y) / 2;
               ctx.quadraticCurveTo(points[i].x, points[i].y, midX, midY);
             }
-            ctx.strokeStyle = ribbon.stroke;
-            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = proximityBoost > 0.2 ? ribbon.activeStroke : ribbon.stroke;
+            ctx.lineWidth = ribbon.lineWidth + proximityBoost * 1.5;
             ctx.stroke();
+
+            // Subtle glowing crest highlight where cursor touches the wave
+            if (crestPoint && proximityBoost > 0.15) {
+              const glowRadius = 26 + proximityBoost * 24;
+              const glow = ctx.createRadialGradient(
+                crestPoint.x,
+                crestPoint.y,
+                0,
+                crestPoint.x,
+                crestPoint.y,
+                glowRadius
+              );
+              glow.addColorStop(0, `rgba(14, 165, 233, ${0.42 * proximityBoost})`);
+              glow.addColorStop(0.55, `rgba(56, 189, 248, ${0.18 * proximityBoost})`);
+              glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+
+              ctx.fillStyle = glow;
+              ctx.beginPath();
+              ctx.arc(crestPoint.x, crestPoint.y, glowRadius, 0, Math.PI * 2);
+              ctx.fill();
+            }
           });
 
-          requestAnimationFrame(renderHeroWaves);
+          requestAnimationFrame(renderWaves);
         }
 
         window.onload = function () {
           resizeCanvas();
-          renderHeroWaves();
+          renderWaves();
         };
       }
     })();
